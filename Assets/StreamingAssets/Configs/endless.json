@@ -1,0 +1,6 @@
+{
+  "initialBudget": 3,
+  "increasePerWave": 2,
+  "maxEnemies": 24,
+  "bossEvery": 10
+}

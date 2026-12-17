@@ -1,0 +1,142 @@
+{
+  "maxHp": 100,
+  "lives": 3,
+  "missileDamage": 100,
+  "pityLimit": 12,
+  "arenaWidth": 16,
+  "arenaHeight": 9,
+  "shipSpeed": 6.2,
+  "invulnerability": 2,
+  "comboWindow": 1.5,
+  "shieldDuration": 8,
+  "piercingDuration": 10,
+  "rapidDuration": 10,
+  "rapidMultiplier": 1.6,
+  "missileBossRatio": 0.3,
+  "missileStagger": 1.5,
+  "weapons": [
+    {
+      "name": "Ion",
+      "cooldown": 0.16,
+      "speed": 14,
+      "spread": 0,
+      "damage": 4
+    },
+    {
+      "name": "Neutron",
+      "cooldown": 0.25,
+      "speed": 11,
+      "spread": 0.16,
+      "damage": 5
+    }
+  ],
+  "enemies": [
+    {
+      "name": "Gà thường",
+      "hp": 3,
+      "damage": 18,
+      "score": 100,
+      "cost": 1,
+      "speed": 0.26,
+      "radius": 0.31,
+      "fireInterval": 3.4
+    },
+    {
+      "name": "Gà lượn",
+      "hp": 3,
+      "damage": 20,
+      "score": 130,
+      "cost": 2,
+      "speed": 0.3,
+      "radius": 0.3,
+      "fireInterval": 2.9
+    },
+    {
+      "name": "Gà bổ nhào",
+      "hp": 3,
+      "damage": 32,
+      "score": 175,
+      "cost": 3,
+      "speed": 2.75,
+      "radius": 0.31,
+      "fireInterval": 99
+    },
+    {
+      "name": "Gà xạ thủ",
+      "hp": 5,
+      "damage": 24,
+      "score": 225,
+      "cost": 4,
+      "speed": 1.2,
+      "radius": 0.33,
+      "fireInterval": 2.5
+    },
+    {
+      "name": "Gà thiết giáp",
+      "hp": 8,
+      "damage": 26,
+      "score": 300,
+      "cost": 5,
+      "speed": 0.16,
+      "radius": 0.38,
+      "fireInterval": 3.1
+    },
+    {
+      "name": "Gà Mẹ Khổng Lồ",
+      "hp": 300,
+      "damage": 28,
+      "score": 3000,
+      "cost": 18,
+      "speed": 0.55,
+      "radius": 0.87,
+      "fireInterval": 1.22
+    },
+    {
+      "name": "Gà Trống Robot",
+      "hp": 450,
+      "damage": 30,
+      "score": 5200,
+      "cost": 24,
+      "speed": 0.69,
+      "radius": 0.95,
+      "fireInterval": 0.97
+    }
+  ],
+  "items": [
+    {
+      "name": "Hộp quà",
+      "weight": 13,
+      "rare": false
+    },
+    {
+      "name": "Tinh thể",
+      "weight": 25,
+      "rare": false
+    },
+    {
+      "name": "Đạn xuyên",
+      "weight": 7,
+      "rare": true
+    },
+    {
+      "name": "Bắn nhanh",
+      "weight": 12,
+      "rare": false
+    },
+    {
+      "name": "Khiên",
+      "weight": 9,
+      "rare": true
+    },
+    {
+      "name": "Tên lửa",
+      "weight": 6,
+      "rare": true
+    },
+    {
+      "name": "Đùi gà",
+      "weight": 28,
+      "rare": false
+    }
+  ]
+}

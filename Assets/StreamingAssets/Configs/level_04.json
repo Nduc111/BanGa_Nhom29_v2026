@@ -1,0 +1,30 @@
+{
+  "id": 4,
+  "name": "Gà Mẹ Khổng Lồ",
+  "difficulty": 5,
+  "description": "Boss ba pha, có thể triệu hồi gà con.",
+  "waves": [
+    {
+      "name": "Đàn hộ vệ",
+      "groups": [
+        {
+          "kind": 1,
+          "count": 5
+        },
+        {
+          "kind": 2,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "Gà Mẹ Khổng Lồ",
+      "groups": [
+        {
+          "kind": 5,
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

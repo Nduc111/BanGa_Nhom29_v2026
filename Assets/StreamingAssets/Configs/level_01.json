@@ -1,0 +1,35 @@
+{
+  "id": 1,
+  "name": "Chào sân",
+  "difficulty": 1,
+  "description": "Học di chuyển và né trứng rơi.",
+  "waves": [
+    {
+      "name": "Trứng rơi",
+      "groups": [
+        {
+          "kind": 0,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "Đội hình trinh sát",
+      "groups": [
+        {
+          "kind": 0,
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "Bầy gà vũ trụ",
+      "groups": [
+        {
+          "kind": 0,
+          "count": 11
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": 3,
+  "name": "Bổ nhào",
+  "difficulty": 3,
+  "description": "Gà bay theo Bézier rồi lao xuống.",
+  "waves": [
+    {
+      "name": "Bổ nhào",
+      "groups": [
+        {
+          "kind": 2,
+          "count": 4
+        }
+      ]
+    },
+    {
+      "name": "Đường bay giao nhau",
+      "groups": [
+        {
+          "kind": 1,
+          "count": 5
+        },
+        {
+          "kind": 2,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "Đàn gà lao xuống",
+      "groups": [
+        {
+          "kind": 2,
+          "count": 8
+        },
+        {
+          "kind": 0,
+          "count": 6
+        }
+      ]
+    }
+  ]
+}

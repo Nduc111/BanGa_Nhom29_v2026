@@ -1,0 +1,5 @@
+{
+  "name": "CI.Presentation",
+  "rootNamespace": "CI.Presentation",
+  "references": ["CI.Core", "CI.Infrastructure", "UnityEngine.UI", "Unity.TextMeshPro"]
+}

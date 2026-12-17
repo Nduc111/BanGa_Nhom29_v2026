@@ -1,0 +1,43 @@
+{
+  "id": 2,
+  "name": "Sóng lượn",
+  "difficulty": 2,
+  "description": "Đàn gà di chuyển theo đường sin.",
+  "waves": [
+    {
+      "name": "Đội hình sóng lượn",
+      "groups": [
+        {
+          "kind": 1,
+          "count": 5
+        }
+      ]
+    },
+    {
+      "name": "Sóng đan xen",
+      "groups": [
+        {
+          "kind": 0,
+          "count": 4
+        },
+        {
+          "kind": 1,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "Hai tầng sóng",
+      "groups": [
+        {
+          "kind": 1,
+          "count": 12
+        },
+        {
+          "kind": 0,
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

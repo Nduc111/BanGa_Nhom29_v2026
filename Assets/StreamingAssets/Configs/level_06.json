@@ -1,0 +1,30 @@
+{
+  "id": 6,
+  "name": "Gà Trống Robot",
+  "difficulty": 8,
+  "description": "Quét laser, đạn xoắn ốc và pha nổi điên.",
+  "waves": [
+    {
+      "name": "Hộ vệ robot",
+      "groups": [
+        {
+          "kind": 4,
+          "count": 6
+        },
+        {
+          "kind": 3,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "Gà Trống Robot",
+      "groups": [
+        {
+          "kind": 6,
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

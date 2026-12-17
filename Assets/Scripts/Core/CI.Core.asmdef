@@ -1,0 +1,5 @@
+{
+  "name": "CI.Core",
+  "rootNamespace": "CI.Core",
+  "noEngineReferences": true
+}

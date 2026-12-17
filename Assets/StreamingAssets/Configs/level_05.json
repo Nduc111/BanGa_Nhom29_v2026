@@ -1,0 +1,47 @@
+{
+  "id": 5,
+  "name": "Xạ thủ & Thiết giáp",
+  "difficulty": 6,
+  "description": "Đạn đón đầu và giáp chắn mặt trước.",
+  "waves": [
+    {
+      "name": "Xạ thủ quỹ đạo",
+      "groups": [
+        {
+          "kind": 3,
+          "count": 6
+        }
+      ]
+    },
+    {
+      "name": "Phòng tuyến thiết giáp",
+      "groups": [
+        {
+          "kind": 4,
+          "count": 6
+        },
+        {
+          "kind": 2,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "Hỏa lực phối hợp",
+      "groups": [
+        {
+          "kind": 4,
+          "count": 6
+        },
+        {
+          "kind": 3,
+          "count": 6
+        },
+        {
+          "kind": 1,
+          "count": 4
+        }
+      ]
+    }
+  ]
+}
