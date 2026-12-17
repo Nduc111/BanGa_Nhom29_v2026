@@ -4,9 +4,11 @@
 /UserSettings/
 /Build/
 /Builds/
+/TestResults/
 [Bb]in/
 [Oo]bj/
 *.csproj
+!/Tests/CoreRunner/CoreRunner.csproj
 *.sln
 *.slnx
 *.user

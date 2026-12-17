@@ -27,3 +27,13 @@ Khi trận kết thúc vì thắng hoặc thua, game giải phóng ô lưu của
 Ảnh nền Stitch và các texture gameplay nằm trong `Assets/Resources/Art`. Các clip hiệu ứng OGG nằm trong `Assets/Resources/Audio/Effects`, còn các bản nhạc MP3 nằm trong `Assets/Resources/Audio/Theme`. Nhạc Christmas lặp ngoài trận và tiếp tục từ chỗ đã dừng khi rời trận. Trong trận, CIU Boss Music 1 phát lặp. Màn kết quả phát Game Over hoặc Mission Complete một lần. Bản Windows sử dụng tài nguyên đóng gói và chạy offline.
 
 [Thiết kế và cài đặt theo mã hiện tại](Docs/AsBuilt.md) · [Sơ đồ UML và luồng chạy](Docs/UML.md)
+
+## Kiểm thử tự động
+
+Cài .NET SDK 10 và PowerShell 7. Từ thư mục gốc của repo, chạy bộ kiểm thử Core bằng lệnh sau.
+
+```powershell
+pwsh -NoProfile -File ./Tests/Run-CoreRetest.ps1
+```
+
+Bộ chạy biên dịch trực tiếp mã C# trong `Assets/Scripts/Core`, đọc các cấu hình game hiện hành và chạy unit test, integration test, regression test cùng các kịch bản mô phỏng. Không cần mở Unity. Kết quả từng ca nằm trong `TestResults/core-results.csv` và log nằm trong `TestResults/core-console.log`. Dùng `-CaseId UT-17` để chạy riêng ca va chạm của đạn nhanh.
