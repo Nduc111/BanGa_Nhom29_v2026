@@ -1,39 +1,69 @@
 # Bắn Gà Vũ Trụ
 
-Dự án Unity 6 của nhóm 29. Mở thư mục này bằng Unity Hub, mở `Assets/Scenes/Scene_Main.unity` và bấm **Play**. Có thể dùng Unity **6000.6.10f1**, phiên bản dùng để dựng project. Để xuất bản Windows x64, chọn **Bắn Gà → Build Windows x64**. Unity sẽ đặt bản thực thi và thư mục dữ liệu cạnh nhau trong `Build/Windows/`.
+Game bắn gà 2D cho Windows của **Nhóm 29**, phát triển bằng Unity và C#. Game có ba chế độ, hệ thống lưu trận và bảng xếp hạng riêng theo từng chế độ.
+
+| Chế độ | Mục tiêu |
+| --- | --- |
+| Chiến dịch | Vượt qua sáu màn và hạ boss. |
+| Endless | Sống sót qua các đợt quái. Boss xuất hiện mỗi 10 đợt. |
+| Boss Rush | Hạ hai boss liên tiếp với một mạng. |
+
+## 1. Chạy bản Windows có sẵn
+
+Bản build chạy offline trên Windows x64 và không cần cài Unity.
+
+1. Nhận gói Windows `BanGaVuTru.zip` từ nhóm rồi giải nén toàn bộ.
+2. Mở thư mục đã giải nén và chạy **`BanGaVuTru.exe`**.
+3. Chọn **Chơi mới**, chọn chế độ, rồi bấm **Chọn màn** ở Chiến dịch hoặc **Bắt đầu** ở Endless và Boss Rush.
+
+Khi chuyển game sang máy khác, sao chép nguyên thư mục đã giải nén. Giữ `BanGaVuTru_Data`, `UnityPlayer.dll` và các tệp đi kèm ở cạnh `BanGaVuTru.exe`. Repo chứa mã nguồn. Để tự tạo gói chạy, làm theo mục 3.
+
+## 2. Cài Unity và mở mã nguồn
+
+1. Cài **Unity Hub**, đăng nhập và kích hoạt giấy phép phù hợp. [Hướng dẫn Unity Hub](https://docs.unity.com/en-us/hub)
+2. Cài Editor **Unity 6000.6.10f1**, đúng phiên bản lưu trong [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt). [Trang tải đúng bản Unity](https://unity.com/releases/editor/whats-new/6000.6.10f1)
+3. Đăng nhập GitHub bằng tài khoản có quyền vào repo riêng tư. Ở tab **Code**, clone bằng GitHub Desktop hoặc chọn **Download ZIP** rồi giải nén. Nếu bạn đang xem một nhánh cụ thể, hãy chọn đúng nhánh đó khi lấy mã nguồn.
+4. Trong Unity Hub, vào **Projects** và thêm thư mục vừa lấy về. Chọn thư mục chứa **`Assets`**, **`Packages`** và **`ProjectSettings`**. Đợi Unity import lần đầu.
+5. Trong cửa sổ **Project** của Unity, mở scene [Scene_Main.unity](Assets/Scenes/Scene_Main.unity) tại `Assets/Scenes/Scene_Main.unity`, rồi bấm **Play**. Sau màn tải, game sẽ vào menu chính.
+
+## 3. Build bản Windows x64
+
+1. Mở project trong Unity. Nếu Editor thiếu hỗ trợ build Windows, bổ sung **Windows Build Support (Mono)** cho phiên bản đang dùng. [Thành phần cài đặt Unity 6000.6.10f1](https://unity.com/releases/editor/whats-new/6000.6.10f1)
+2. Trên thanh menu Editor, chọn **Bắn Gà → Build Windows x64**.
+3. Khi build xong, mở **`Build/Windows/BanGaVuTru.exe`** để chạy. Để gửi cho người khác, nén cả thư mục `Build/Windows`.
+
+## 4. Điều khiển và lưu trận
 
 | Thao tác | Phím mặc định |
-|---|---|
-| Di chuyển | WASD hoặc mũi tên |
-| Bắn | Space |
-| Tên lửa | E |
+| --- | --- |
+| Di chuyển | WASD hoặc phím mũi tên |
+| Bắn | Giữ Space |
+| Phóng tên lửa | E |
 | Tạm dừng | Esc |
 
-Trong **Chơi mới**, chọn Chiến dịch, Endless hoặc Boss Rush rồi xác nhận bằng **Chọn màn** hoặc **Bắt đầu**. Chiến dịch có sáu màn. Khi tạm dừng, chọn một trong ba ô cho lần lưu đầu tiên của mỗi trận. Lưu tiếp sẽ cập nhật ô đã chọn, kể cả sau khi tải lại trận. Có thể tải trận từ Menu chính hoặc màn Tạm dừng. Mục **Cài đặt** lưu âm lượng và trạng thái bật/tắt riêng cho nhạc nền và hiệu ứng. Mục **Hướng dẫn** trình bày điều khiển và tác dụng của bảy vật phẩm rơi.
+- Vào **Hướng dẫn** trên menu chính để xem điều khiển và công dụng của bảy vật phẩm rơi. Vào **Cài đặt** để chỉnh âm lượng hoặc bật, tắt riêng nhạc nền và hiệu ứng.
+- Để lưu, nhấn **Esc → Lưu trận** và chọn một trong ba ô khi lưu lần đầu. Các lần lưu tiếp của cùng trận cập nhật ô đó. Mở **Tải trận** từ menu chính hoặc màn tạm dừng để chơi tiếp.
+- Nếu thoát khi có tiến độ chưa lưu, chọn **Có, lưu rồi thoát** để lưu trước khi rời trận. Khi trận đã kết thúc, ô lưu của trận đó được giải phóng.
 
-Nếu các ô của bản cũ chứa cùng một trạng thái trận, danh sách chỉ hiện bản lưu mới nhất. Game giữ các bản trùng trong thư mục `save_duplicate_backups` của hồ sơ người chơi khi ghi ô lưu tiếp theo.
+## 5. Chạy kiểm thử tự động
 
-Nếu rời trận khi có tiến độ chưa lưu, chọn **Có, lưu rồi thoát** để cập nhật ô cũ trước khi thoát. Với trận chưa từng lưu, chọn ô lưu trước. Bạn cũng có thể thoát mà giữ mốc lưu trước đó hoặc quay lại trận.
-
-Khi trận kết thúc vì thắng hoặc thua, game giải phóng ô lưu của trận đó. Bản lưu được chuyển vào thư mục `save_completed_backups` của hồ sơ người chơi.
-
-## Project
-
-- `Assets/Scripts/Core` chứa vòng lặp, điều khiển, thể trạng, chiến đấu, va chạm, AI, chế độ và dữ liệu chung trong `CI.Core.Domain`. Assembly `CI.Core` dùng C# thuần.
-- `Assets/Scripts/Infrastructure` đọc cấu hình, lưu thiết lập, snapshot và bảng xếp hạng.
-- `Assets/Scripts/Presentation` chuyển các màn từ thiết kế Stitch sang Unity Canvas và kết nối HUD, input cùng âm thanh.
-- `Assets/StreamingAssets/Configs` chứa sáu màn, cân bằng tàu, quái, vũ khí, vật phẩm và quy tắc sinh đợt Endless.
-
-Ảnh nền Stitch và các texture gameplay nằm trong `Assets/Resources/Art`. Các clip hiệu ứng OGG nằm trong `Assets/Resources/Audio/Effects`, còn các bản nhạc MP3 nằm trong `Assets/Resources/Audio/Theme`. Nhạc Christmas lặp ngoài trận và tiếp tục từ chỗ đã dừng khi rời trận. Trong trận, CIU Boss Music 1 phát lặp. Màn kết quả phát Game Over hoặc Mission Complete một lần. Bản Windows sử dụng tài nguyên đóng gói và chạy offline.
-
-[Thiết kế và cài đặt theo mã hiện tại](Docs/AsBuilt.md) · [Sơ đồ UML và luồng chạy](Docs/UML.md)
-
-## Kiểm thử tự động
-
-Cài .NET SDK 10 và PowerShell 7. Từ thư mục gốc của repo, chạy bộ kiểm thử Core bằng lệnh sau.
+Cài **.NET SDK 10** và **PowerShell 7**, rồi mở terminal ở thư mục gốc của repo. [Tải .NET SDK 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) · [Cài PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6)
 
 ```powershell
 pwsh -NoProfile -File ./Tests/Run-CoreRetest.ps1
 ```
 
-Bộ chạy biên dịch trực tiếp mã C# trong `Assets/Scripts/Core`, đọc các cấu hình game hiện hành và chạy unit test, integration test, regression test cùng các kịch bản mô phỏng. Không cần mở Unity. Kết quả từng ca nằm trong `TestResults/core-results.csv` và log nằm trong `TestResults/core-console.log`. Dùng `-CaseId UT-17` để chạy riêng ca va chạm của đạn nhanh.
+Bộ test biên dịch trực tiếp mã C# trong **Core**, đọc cấu hình hiện hành của game và chạy unit test, integration test, regression test cùng các kịch bản mô phỏng. Có thể chạy khi Unity đang đóng. Kết quả nằm trong `TestResults/core-results.csv`, log trong `TestResults/core-console.log`. Thêm `-CaseId UT-17` để chạy riêng ca kiểm tra va chạm của đạn nhanh.
+
+## 6. Tìm mã nguồn và tài liệu
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| [Assets/Scripts/Core](Assets/Scripts/Core) | Vòng lặp game, luật chơi, chiến đấu, AI và va chạm bằng C# thuần. |
+| [Assets/Scripts/Presentation](Assets/Scripts/Presentation) | Menu, HUD, nhập liệu, hình ảnh và âm thanh. |
+| [Assets/Scripts/Infrastructure](Assets/Scripts/Infrastructure) | Đọc cấu hình, lưu cài đặt, lưu trận và bảng xếp hạng. |
+| [Assets/StreamingAssets/Configs](Assets/StreamingAssets/Configs) | JSON mô tả sáu màn, cân bằng game và quy tắc Endless. |
+| [Assets/Resources](Assets/Resources) | Hình ảnh, hiệu ứng âm thanh OGG và nhạc nền MP3. |
+| [Tests](Tests) | Mã kiểm thử và script chạy bộ test Core. |
+
+[Thiết kế và cài đặt](Docs/AsBuilt.md) · [Sơ đồ UML và luồng xử lý](Docs/UML.md)
