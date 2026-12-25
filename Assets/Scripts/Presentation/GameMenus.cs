@@ -15,7 +15,7 @@ namespace CI.Presentation
     {
         private void HomePanel()
         {
-            _ui.DrawBackdrop(_pageRoot, .94f, Resources.Load<Texture2D>("Art/MenuStarfield"));
+            _ui.DrawBackdrop(_pageRoot);
             DrawMenuLogo(_pageRoot, 30, 332, 960, 156);
 
             const int actionsWidth = 1172, buttonHeight = 80;

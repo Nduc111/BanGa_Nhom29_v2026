@@ -123,7 +123,7 @@ namespace CI.Presentation
         private void Show(ScreenId id, bool keepNotice = false)
         {
             _page = id;
-            ThemeTrack theme = ThemeTrack.Christmas;
+            ThemeTrack theme = ThemeTrack.Menu;
             if (_session?.HasResult == false)
                 theme = ThemeTrack.Battle;
             else if (id == ScreenId.Results || (id == ScreenId.Scores && _scoresBack == ScreenId.Results))

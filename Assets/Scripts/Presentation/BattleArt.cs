@@ -25,11 +25,6 @@ namespace CI.Presentation
                     (width - 1f) / texture.width, (height - 1f) / texture.height);
             }
 
-            private Frame(Texture2D texture, Rect uv, float aspect)
-            { Texture = texture; Uv = uv; Aspect = aspect; }
-
-            public Frame Mirrored() => new Frame(Texture, new Rect(Uv.xMax, Uv.y, -Uv.width, Uv.height), Aspect);
-
             public void Draw(RawImage image)
             {
                 image.texture = Texture;
@@ -48,80 +43,42 @@ namespace CI.Presentation
         }
 
         private readonly Frame[] _ship, _robotProjectiles;
-        private readonly Part[][] _chick, _sine, _diver, _armored;
-        private readonly Part[] _gunner, _mother, _motherEnraged, _robot;
+        private readonly Part[][] _chick, _hustChicken, _gunner, _armored, _mother, _robot;
         private readonly Frame _ion, _neutron, _enemyBolt, _egg;
         private readonly Dictionary<ItemKind, Frame> _pickups;
         public Frame Missile { get; }
         public Frame ShieldRing { get; }
         public Frame Laser { get; }
-        public Frame LaserWarning { get; }
-        public Frame EnergyRings { get; }
         public Frame[] Explosion { get; }
         public Frame[] EggBreak { get; }
-        public Frame[] Shell { get; }
 
         public BattleArt()
         {
             Texture2D ship = Load("spaceship");
-            _ship = new[]
+            const int shipFrameWidth = 125;
+            const int shipFrameHeight = 128;
+            // The first five cells progress from a full left bank to a full right bank.
+            _ship = new Frame[5];
+            for (int i = 0; i < _ship.Length; i++)
+                _ship[i] = new Frame(ship, i * shipFrameWidth, 0, shipFrameWidth, shipFrameHeight);
+
+            _chick = ChickenSheet(Load("chick"), 96, 88, 1, .025f);
+            _hustChicken = ChickenSheet(Load("sine-chicken"), 208, 144, 1.38f, .02f);
+            _gunner = ChickenSheet(Load("gunner-chicken"), 182, 126, 1.15f, .10f);
+            _armored = ChickenSheet(Load("armored-chicken"), 182, 126, 1.15f, .10f);
+
+            _mother = ChickenSheet(Load("night-mother"), 416, 288, 1.38f, .02f);
+            _robot = ChickenSheet(Load("eclipse-robot"), 416, 288, 1.38f, .02f);
+
+            Texture2D robotProjectiles = Load("eclipse-projectiles");
+            _robotProjectiles = new[]
             {
-                new Frame(ship, 232, 0, 115, 107),
-                new Frame(ship, 444, 114, 107, 119),
-                new Frame(ship, 660, 114, 106, 119), // Center pose in the bank sequence.
-                new Frame(ship, 876, 114, 107, 119),
-                new Frame(ship, 911, 234, 114, 108)
+                new Frame(robotProjectiles, 0, 0, 70, 71),
+                new Frame(robotProjectiles, 70, 0, 68, 122),
+                new Frame(robotProjectiles, 138, 0, 89, 92),
+                new Frame(robotProjectiles, 227, 0, 62, 92),
+                new Frame(robotProjectiles, 290, 0, 62, 92)
             };
-
-            Texture2D chick = Load("chick");
-            _chick = new[]
-            {
-                new[] { new Part(new Frame(chick, 0, 0, 77, 82), .08f, .03f, .84f, .91f) },
-                new[] { new Part(new Frame(chick, 0, 82, 79, 82), .07f, .03f, .86f, .91f) },
-                new[] { new Part(new Frame(chick, 0, 164, 87, 79), .03f, .04f, .94f, .88f) },
-                new[] { new Part(new Frame(chick, 0, 244, 93, 77), 0, .05f, 1, .86f) }
-            };
-
-            Texture2D wingSheet = Load("chicken-wings");
-            var wingsUp = new Frame(wingSheet, 0, 0, 128, 113);
-            var wingsDown = new Frame(wingSheet, 0, 222, 148, 83);
-            var face = Slice("chicken-face", 194, 142, 32, 49);
-            _sine = ChickenPoses(wingsUp, wingsDown, Slice("chicken-body-leotard2", 128, 210, 64, 70), face);
-            _diver = ChickenPoses(wingsUp, wingsDown, Slice("chicken-body-stripes", 0, 0, 72, 56), face);
-            _armored = ChickenPoses(wingsUp, wingsDown, Slice("chicken-body-metal", 0, 240, 68, 60), face);
-
-            Texture2D astronaut = Load("astronaut-chicken");
-            _gunner = new[]
-            {
-                new Part(new Frame(astronaut, 146, 168, 209, 75), 0, .4f, 1, .36f),
-                new Part(new Frame(astronaut, 305, 0, 160, 75), .26f, .70f, .48f, .23f),
-                new Part(new Frame(astronaut, 0, 0, 102, 166), .22f, .02f, .56f, .84f)
-            };
-
-            Texture2D motherLimbs = Load("superchick-limbs");
-            Texture2D motherHeads = Load("superchick-head");
-            var motherWing = new Frame(motherLimbs, 0, 194, 285, 188);
-            var motherLegs = new Frame(motherLimbs, 0, 0, 412, 194);
-            var motherBody = Slice("superchick-body", 0, 0, 338, 258);
-            _mother = SuperChicken(motherWing, motherLegs, motherBody, new Frame(motherHeads, 536, 0, 134, 212));
-            _motherEnraged = SuperChicken(motherWing, motherLegs, motherBody, new Frame(motherHeads, 0, 0, 134, 212));
-
-            Texture2D arm = Load("ironchef-arm");
-            var armSegment = new Frame(arm, 0, 0, 338, 68);
-            var claw = new Frame(arm, 338, 67, 168, 112);
-            _robot = new[]
-            {
-                new Part(armSegment.Mirrored(), .04f, .49f, .36f, .10f),
-                new Part(armSegment, .60f, .49f, .36f, .10f),
-                new Part(claw.Mirrored(), 0, .46f, .25f, .17f),
-                new Part(claw, .75f, .46f, .25f, .17f),
-                new Part(Slice("ironchef-body", 0, 0, 328, 471), .20f, 0, .63f, .90f),
-                new Part(Slice("ironchef-apron", 0, 0, 347, 171), .20f, .70f, .60f, .28f)
-            };
-
-            Texture2D robotProjectiles = Load("ironchef-projectiles");
-            _robotProjectiles = new[] { new Frame(robotProjectiles, 0, 0, 70, 71),
-                new Frame(robotProjectiles, 228, 0, 60, 92), new Frame(robotProjectiles, 288, 0, 66, 92) };
             _ion = Slice("bulletIon", 0, 0, 106, 32);
             _neutron = Slice("bulletNeutron", 0, 24, 182, 35);
             _enemyBolt = Slice("bullet-bolt1", 0, 0, 177, 87);
@@ -138,9 +95,7 @@ namespace CI.Presentation
                 [ItemKind.Missile] = Missile,
                 [ItemKind.Drumstick] = LoadPickup("dui-ga")
             };
-            Laser = Slice("laser", 0, 115, 512, 113);
-            LaserWarning = Slice("warningBeam", 0, 0, 512, 23);
-            EnergyRings = Slice("taperBeam-rings", 0, 0, 512, 287);
+            Laser = LoadFullFrame("laser");
 
             Texture2D explosion = Load("explosion4");
             Explosion = new[] { new Frame(explosion, 0, 0, 24, 24), new Frame(explosion, 57, 0, 40, 42),
@@ -151,9 +106,6 @@ namespace CI.Presentation
             Texture2D splat = Load("eggbreak");
             EggBreak = new[] { new Frame(splat, 0, 0, 32, 28), new Frame(splat, 0, 66, 61, 40),
                 new Frame(splat, 0, 147, 73, 44), new Frame(splat, 0, 192, 74, 45) };
-            Texture2D shell = Load("debris-eggshell");
-            Shell = new[] { new Frame(shell, 0, 0, 50, 46), new Frame(shell, 50, 0, 51, 49),
-                new Frame(shell, 101, 0, 49, 51) };
         }
 
         public Frame Ship(float bank) => bank switch
@@ -169,17 +121,40 @@ namespace CI.Presentation
         {
             int frame = Mathf.FloorToInt(enemy.age * 12 + enemy.id);
             int pose = frame % 6;
-            int wings = pose < 2 || pose == 5 ? 0 : 1;
+            int flap = pose <= 3 ? pose : 6 - pose;
             return enemy.kind switch
             {
-                EnemyKind.Sine => _sine[wings],
-                EnemyKind.Diver => _diver[wings],
-                EnemyKind.Gunner => _gunner,
-                EnemyKind.Armored => _armored[wings],
-                EnemyKind.Mother => enemy.phase == BossState.Enraged ? _motherEnraged : _mother,
-                EnemyKind.Robot => _robot,
-                _ => _chick[pose <= 3 ? pose : 6 - pose]
+                EnemyKind.Sine or EnemyKind.Diver => _hustChicken[flap],
+                EnemyKind.Gunner => _gunner[flap],
+                EnemyKind.Armored => _armored[flap],
+                EnemyKind.Mother => MotherPose(enemy),
+                EnemyKind.Robot => RobotPose(enemy),
+                _ => _chick[flap]
             };
+        }
+
+        private Part[] MotherPose(EnemySnapshot enemy)
+        {
+            if (enemy.phase == BossState.Enraged) return _mother[2];
+            if (!BossPhaseRules.IsFighting(enemy.phase)) return _mother[0];
+
+            int pose = (Mathf.FloorToInt(enemy.age * 6f) % 4) switch
+            {
+                1 => 1,
+                3 => 3,
+                _ => 0
+            };
+            return _mother[pose];
+        }
+
+        private Part[] RobotPose(EnemySnapshot enemy)
+        {
+            if (enemy.HasActiveLaser) return _robot[2];
+            if (enemy.warning > 0) return _robot[1];
+
+            // Every third attack is a laser. Its pattern step is retained through the cooldown.
+            bool cooling = enemy.patternStep > 0 && enemy.patternStep % 3 == 0 && enemy.fireTimer > 0;
+            return _robot[cooling || enemy.phase == BossState.Staggered ? 3 : 0];
         }
 
         public Frame Projectile(ProjectileSnapshot shot)
@@ -200,22 +175,19 @@ namespace CI.Presentation
 
         public Frame Pickup(ItemKind kind) => _pickups.TryGetValue(kind, out Frame image) ? image : default;
 
-        private static Part[][] ChickenPoses(Frame wingsUp, Frame wingsDown, Frame body, Frame face)
+        private static Part[][] ChickenSheet(Texture2D texture, int cellWidth, int cellHeight,
+            float width, float top)
         {
-            var torso = new Part(body, .23f, .38f, .54f, .50f);
-            var head = new Part(face, .34f, 0, .32f, .53f);
-            return new[] { new[] { new Part(wingsUp, 0, .18f, 1, .79f), torso, head },
-                new[] { new Part(wingsDown, 0, .41f, 1, .56f), torso, head } };
+            var parts = new Part[4][];
+            float left = (1 - width) / 2;
+            float height = width * cellHeight / cellWidth;
+            for (int i = 0; i < parts.Length; i++)
+            {
+                var frame = new Frame(texture, (i % 2) * cellWidth, (i / 2) * cellHeight, cellWidth, cellHeight);
+                parts[i] = new[] { new Part(frame, left, top, width, height) };
+            }
+            return parts;
         }
-
-        private static Part[] SuperChicken(Frame wing, Frame legs, Frame body, Frame head) => new[]
-        {
-            new Part(wing.Mirrored(), 0, .42f, .39f, .29f),
-            new Part(wing, .61f, .42f, .39f, .29f),
-            new Part(legs, .19f, .69f, .62f, .30f),
-            new Part(body, .18f, .31f, .64f, .49f),
-            new Part(head, .34f, 0, .32f, .49f)
-        };
 
         private static Frame Slice(string name, int x, int y, int width, int height) => new Frame(Load(name), x, y, width, height);
 

@@ -20,12 +20,12 @@ namespace CI.Presentation
         private readonly BattleArt _art;
         private readonly float _width, _height, _scale;
         private readonly RectTransform _actors, _projectiles, _items, _effects;
-        private readonly RawImage _ship, _shipShield, _laserRings, _laser;
+        private readonly RawImage _ship, _shipShield, _laser;
         private readonly Image _flash;
         private readonly List<EnemyFigure> _enemies = new List<EnemyFigure>();
         private readonly List<RawImage> _shots = new List<RawImage>();
         private readonly List<RawImage> _loot = new List<RawImage>();
-        private readonly BattleArt.Frame[] _missile, _motherRings;
+        private readonly BattleArt.Frame[] _missile;
         private readonly List<Transient> _activeEffects = new List<Transient>();
         private readonly Stack<RawImage> _effectPool = new Stack<RawImage>();
         private float _flashRemaining, _shipBank, _damageBlink;
@@ -58,12 +58,10 @@ namespace CI.Presentation
             _shipShield = MakeImage(_actors, "Vòng khiên tàu");
             _shipShield.gameObject.SetActive(false);
             _ship = MakeImage(_actors, "Chiến cơ");
-            _laserRings = MakeImage(_projectiles, "Vòng năng lượng laser");
-            art.EnergyRings.Draw(_laserRings);
-            _laserRings.gameObject.SetActive(false);
             _laser = MakeImage(_projectiles, "Laser quét");
+            _laser.rectTransform.pivot = new Vector2(0, .5f);
+            _laser.gameObject.SetActive(false);
             _missile = new[] { art.Missile };
-            _motherRings = new[] { art.EnergyRings };
         }
 
         public EnemySnapshot Show(GameSession game, float dt)
@@ -78,8 +76,7 @@ namespace CI.Presentation
                 float size = _balance.Enemy(enemy.kind).radius * _scale * 2 * (large ? 1.23f : 1.38f);
                 DrawEnemy(i, enemy, size);
                 if (large) boss = enemy;
-                if (enemy.HasActiveLaser || (laserSource == null && enemy.kind == EnemyKind.Robot && enemy.warning > 0))
-                    laserSource = enemy;
+                if (enemy.HasActiveLaser) laserSource = enemy;
             }
             for (int i = game.Enemies.Count; i < _enemies.Count; i++) _enemies[i].Root.gameObject.SetActive(false);
             DrawProjectiles(game.Projectiles);
@@ -160,7 +157,8 @@ namespace CI.Presentation
             foreach (ProjectileSnapshot shot in projectiles)
             {
                 RawImage image = Slot(_shots, visible++, _projectiles, "Đạn");
-                float angle = shot.kind == ProjectileKind.RobotBolt ? 0 : Mathf.Atan2(shot.velocity.y, shot.velocity.x) * Mathf.Rad2Deg;
+                float angle = Mathf.Atan2(shot.velocity.y, shot.velocity.x) * Mathf.Rad2Deg;
+                if (shot.kind == ProjectileKind.RobotBolt) angle -= 90f;
                 float size = shot.hostile ? shot.radius * 2.35f * _scale : 35;
                 image.color = shot.piercing ? new Color(.84f, .77f, 1) : Color.white;
                 Draw(image, _art.Projectile(shot), shot.position, size, angle);
@@ -185,24 +183,12 @@ namespace CI.Presentation
         private void DrawLaser(EnemySnapshot boss)
         {
             bool beam = boss?.HasActiveLaser == true;
-            bool warning = boss != null && boss.warning > 0;
-            _laser.gameObject.SetActive(beam || warning);
-            _laserRings.gameObject.SetActive(beam);
-            if (!beam && !warning) return;
-
-            const float length = 720;
-            float angle = beam ? boss.laserAngle : -.64f;
-            V2 center = boss.position + new V2(Mathf.Sin(angle), -Mathf.Cos(angle)) * 4.45f;
-            Quaternion rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg - 90);
-            (beam ? _art.Laser : _art.LaserWarning).Draw(_laser);
-            Place(_laser.rectTransform, center, length, beam ? 39 : 22);
-            _laser.rectTransform.localRotation = rotation;
-            _laser.color = beam ? Color.white : new Color(1, .23f, .20f, .3f + .22f * Mathf.Abs(Mathf.Sin(boss.warning * 22)));
+            _laser.gameObject.SetActive(beam);
             if (!beam) return;
 
-            Place(_laserRings.rectTransform, center, length, 68);
-            _laserRings.rectTransform.localRotation = rotation;
-            _laserRings.color = new Color(1, 1, 1, .52f + .14f * Mathf.Abs(Mathf.Sin(boss.laserRemaining * 16)));
+            _art.Laser.Draw(_laser);
+            Place(_laser.rectTransform, boss.position, 780, 56);
+            _laser.rectTransform.localRotation = Quaternion.Euler(0, 0, boss.laserAngle * Mathf.Rad2Deg - 90);
         }
 
         public void OnCue(GameCue cue, V2 position)
@@ -217,12 +203,7 @@ namespace CI.Presentation
                 case GameCue.MissileExplosion:
                     Effect(_art.Explosion, position, 290, .44f, delay: BattleArt.MissileFlightTime, flash: true, grows: true);
                     break;
-                case GameCue.EggCrack: Effect(_art.Shell, position, 25, .26f, new V2(.22f, -.26f), angle: 24); break;
-                case GameCue.EggSplat:
-                    Effect(_art.EggBreak, position, 50, .29f, grows: true);
-                    Effect(_art.Shell, position, 20, .22f, new V2(-.24f, -.20f), angle: -20);
-                    break;
-                case GameCue.MotherPhase: Effect(_motherRings, position, 234, .45f, grows: true); break;
+                case GameCue.EggSplat: Effect(_art.EggBreak, position, 50, .29f, grows: true); break;
             }
         }
 

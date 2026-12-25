@@ -6,11 +6,11 @@ using UnityEngine;
 
 namespace CI.Presentation
 {
-    internal enum ThemeTrack { Christmas, Battle, Defeat, Victory }
+    internal enum ThemeTrack { Menu, Battle, Defeat, Victory }
 
     internal sealed class ArcadeAudio : IDisposable
     {
-        private readonly AudioSource _christmas, _music, _effects;
+        private readonly AudioSource _menuMusic, _music, _effects;
         private readonly Dictionary<GameCue, Sound> _sounds = new Dictionary<GameCue, Sound>();
         private readonly List<float> _missileBlasts = new List<float>(5);
         private readonly IGameEventBus _events;
@@ -25,39 +25,34 @@ namespace CI.Presentation
         public ArcadeAudio(GameObject root, IGameEventBus events)
         {
             _events = events;
-            _christmas = root.AddComponent<AudioSource>();
+            _menuMusic = root.AddComponent<AudioSource>();
             _music = root.AddComponent<AudioSource>();
             _effects = root.AddComponent<AudioSource>();
-            _christmas.playOnAwake = false;
-            _christmas.loop = true;
+            _menuMusic.playOnAwake = false;
+            _menuMusic.loop = true;
             _music.playOnAwake = false;
             _effects.playOnAwake = false;
-            Add(GameCue.IonShot, "(defaultweapon)", .42f, .075f);
-            Add(GameCue.NeutronShot, "(greenWeaponSound)", .46f, .075f);
-            Add(GameCue.PlasmaHit, "(plasmaHit)", .46f, .06f);
-            Add(GameCue.MetalHit, "impactMetal1", .48f, .08f);
-            Add(GameCue.ChickenCollision, "featherImpact", .70f, .14f);
-            Add(GameCue.EggDrop, "(eggdrop)", .48f, .12f);
-            Add(GameCue.EggCrack, "eggshellBreak", .78f, .08f);
-            Add(GameCue.EggSplat, "eggSplat", .82f, .08f);
+            Add(GameCue.IonShot, "Ion_Ban", .42f, .075f);
+            Add(GameCue.NeutronShot, "Neutron_Ban", .46f, .075f);
+            Add(GameCue.PlasmaHit, "Dan_Nang_Luong_Trung", .46f, .06f);
+            Add(GameCue.MetalHit, "Dan_Trung_Giap", .48f, .08f);
+            Add(GameCue.EggCrack, "Trung_Dap_Vao_Khien", .78f, .08f);
             Add(GameCue.ChickenDefeat, "chickDie3", .68f, .10f);
-            Add(GameCue.ShipExplosion, "explosionPlayer", .90f);
-            Add(GameCue.MissileLaunch, "(missile)", .72f);
-            Add(GameCue.MissileExplosion, "(missileexplosion)", .86f);
+            Add(GameCue.ShipExplosion, "Tau_Mat_Mang", .90f);
+            Add(GameCue.MissileLaunch, "Ten_Lua_Phong", .72f);
+            Add(GameCue.MissileExplosion, "Ten_Lua_No", .86f);
             Add(GameCue.MotherCry, "(chickbossCry)", .90f);
-            Add(GameCue.LaserWarning, "chargeWarning", .82f);
-            Add(GameCue.LaserSweep, "(laser)", .76f);
-            Add(GameCue.BossDefeat, "(bossexplosion)", .86f);
-            Add(GameCue.ItemPickup, "(messagebeep)", .65f);
-            Add(GameCue.WeaponPowerup, "(weaponPowerup)", .84f);
-            Add(GameCue.PointsAward, "(coin)", .63f);
-            Add(GameCue.ShieldOn, "(bubble)", .82f);
-            Add(GameCue.ShieldOff, "bubblePop", .70f);
-            Add(GameCue.MissilePickup, "(extraMissile)", .76f);
-            Add(GameCue.DrumstickPickup, "foodEatHuge", .65f);
-            Add(GameCue.MenuConfirm, "(beep)", .53f, .04f);
+            Add(GameCue.LaserWarning, "Nhat_Thuc_Nap_Laser", .82f);
+            Add(GameCue.LaserSweep, "Nhat_Thuc_Quet_Laser", .76f);
+            Add(GameCue.BossDefeat, "Boss_Bi_Ha", .86f);
+            Add(GameCue.ItemPickup, "Nhat_Vat_Pham", .65f);
+            Add(GameCue.WeaponPowerup, "Sung_Len_Cap", .84f);
+            Add(GameCue.ShieldOn, "Khien_Bat", .82f);
+            Add(GameCue.ShieldOff, "Khien_Het", .70f);
+            Add(GameCue.MissilePickup, "Nhat_Ten_Lua", .76f);
+            Add(GameCue.MenuConfirm, "Menu_Xac_Nhan", .53f, .04f);
             Add(GameCue.WaveStart, "(bugleBeep)", .65f);
-            Add(GameCue.MissileEmpty, "negativeBeep", .66f, .18f);
+            Add(GameCue.MissileEmpty, "Het_Ten_Lua", .66f, .18f);
             _events.Published += Play;
         }
 
@@ -67,36 +62,44 @@ namespace CI.Presentation
 
             _currentTheme = track;
             _music.Stop();
-            if (track == ThemeTrack.Christmas)
+            if (track == ThemeTrack.Menu)
             {
                 _music.clip = null;
-                ResumeChristmas();
+                ResumeMenuMusic();
                 return;
             }
 
-            if (_christmas.isPlaying) _christmas.Pause();
+            if (_menuMusic.isPlaying) _menuMusic.Pause();
             _music.loop = track == ThemeTrack.Battle;
             _music.clip = LoadTheme(track);
             if (_music.clip != null) _music.Play();
-            else ResumeChristmas();
+            else ResumeMenuMusic();
         }
 
-        private void ResumeChristmas()
+        private void ResumeMenuMusic()
         {
-            if (_christmas.clip != null)
+            if (_menuMusic.clip != null)
             {
-                _christmas.UnPause();
+                _menuMusic.UnPause();
                 return;
             }
 
-            _christmas.clip = LoadTheme(ThemeTrack.Christmas);
-            if (_christmas.clip != null) _christmas.Play();
+            _menuMusic.clip = LoadTheme(ThemeTrack.Menu);
+            if (_menuMusic.clip != null) _menuMusic.Play();
         }
 
         private static AudioClip LoadTheme(ThemeTrack track)
         {
-            AudioClip clip = Resources.Load<AudioClip>("Audio/Theme/" + track);
-            if (clip == null) Debug.LogError("Thiếu nhạc nền: " + track);
+            string file = track switch
+            {
+                ThemeTrack.Menu => "theme1",
+                ThemeTrack.Battle => "battle1",
+                ThemeTrack.Defeat => "fail1",
+                ThemeTrack.Victory => "victory1",
+                _ => throw new ArgumentOutOfRangeException(nameof(track), track, null)
+            };
+            AudioClip clip = Resources.Load<AudioClip>("Audio/Theme/" + file);
+            if (clip == null) Debug.LogError("Thiếu nhạc nền: " + file);
             return clip;
         }
 
@@ -113,7 +116,7 @@ namespace CI.Presentation
 
         public void Apply(PlayerSettingsData data)
         {
-            _christmas.volume = _music.volume = data.muteMusic ? 0 : data.music * .60f;
+            _menuMusic.volume = _music.volume = data.muteMusic ? 0 : data.music * .60f;
             _effects.volume = data.muteEffects ? 0 : data.effects * .7f;
         }
         private void Play(GameEvent item)
@@ -131,7 +134,7 @@ namespace CI.Presentation
             if (_music.clip != null && !_music.loop && !_music.isPlaying)
             {
                 _music.clip = null;
-                ResumeChristmas();
+                ResumeMenuMusic();
             }
 
             for (int i = _missileBlasts.Count - 1; i >= 0; i--)
@@ -155,7 +158,7 @@ namespace CI.Presentation
         public void Dispose()
         {
             _events.Published -= Play;
-            _christmas.Stop();
+            _menuMusic.Stop();
             _music.Stop();
             _effects.Stop();
         }
