@@ -1,6 +1,6 @@
 # Bắn Gà Vũ Trụ · khảo sát, thiết kế và cài đặt
 
-Tài liệu đồng bộ theo sản phẩm giai đoạn 2, Unity **6000.6.10f1**, C# và Windows x64. Dùng với [slide đã chốt](../../ProjectBanGaNhom29%20%281%29.pdf) và [sơ đồ triển khai](UML.md). Các trang Cài đặt/Kiểm thử của slide gốc là phiên bản soạn thảo. Nội dung dưới đây sử dụng phần thiết kế đã chốt, các quyết định đã áp dụng và những gì chạy trong dự án.
+Tài liệu mô tả thiết kế và cài đặt theo sản phẩm giai đoạn 2, sử dụng Unity **6000.6.10f1**, C# và Windows x64. Xem cùng [slide bàn giao](Presentation/ProjectBanGaNhom29_final.pptx) và [sơ đồ triển khai](UML.md).
 
 ## Khảo sát và các chế độ
 

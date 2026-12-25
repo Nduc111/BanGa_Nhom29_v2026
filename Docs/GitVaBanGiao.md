@@ -1,0 +1,54 @@
+# Git và hồ sơ bàn giao
+
+Tài liệu đối chiếu mục IV.4 và V của *Hướng dẫn xây dựng game v2026* với tiêu chí 1.4 trên sheet **Nhóm 02 người** của checklist.
+
+## Hồ sơ
+
+| Hạng mục | Vị trí và trạng thái |
+| --- | --- |
+| Mã nguồn Unity | `Assets`, `Packages` và `ProjectSettings`. Thêm thư mục gốc bằng Unity Hub. |
+| Solution C# | [BanGa_Nhom29_v2026.sln](../BanGa_Nhom29_v2026.sln) chứa thư viện `BanGa.Core` và chương trình kiểm thử `CoreRunner`. |
+| Hướng dẫn cài đặt, build và chạy | [README.md](../README.md). |
+| Thiết kế và sơ đồ | [AsBuilt.md](AsBuilt.md) và [UML.md](UML.md). |
+| Slide | [ProjectBanGaNhom29_final.pptx](Presentation/ProjectBanGaNhom29_final.pptx). |
+| Gói thực thi Windows x64 | `Build/BanGaVuTru.zip` được tạo trên máy làm dự án. Thư mục `Build` thuộc danh sách bỏ qua của Git. Khi bàn giao, gửi nguyên gói ZIP kèm mã nguồn. |
+| Video demo 3–5 phút | Chưa có tệp video bàn giao. |
+| Ma trận phân công | Xem mục **Phân công dọc** bên dưới. Dùng lịch sử Git và PR để đối chiếu phần thực hiện của từng người. |
+
+## Kiểm tra từ bản tải sạch
+
+1. Chuẩn bị Unity 6000.6.10f1 đã kích hoạt và hỗ trợ Windows x64 (Mono). Lấy mã nguồn vào một thư mục mới để Unity import từ đầu.
+2. Thực hiện mục 3 trong [README](../README.md). Bắt đầu đo khi mở project để import và build. Sau khi build xong, mở `Build/Windows/BanGaVuTru.exe` và dừng đo khi menu chính sẵn sàng.
+3. Nếu chỉ kiểm tra khả năng chạy từ gói thực thi, giải nén `BanGaVuTru.zip` vào thư mục mới và chạy `BanGaVuTru.exe` ở đó. Ghi riêng thời gian thử gói thực thi.
+4. Cài .NET SDK 10 và PowerShell 7 để build solution và chạy kiểm thử theo mục 5 trong README.
+
+| Kiểm tra trên máy dự án | Kết quả |
+| --- | --- |
+| Unity import và build Windows x64 từ `Assets`, `Packages`, `ProjectSettings` trong thư mục mới | 97,499 giây. Có bản thực thi và Unity trả mã thoát 0. |
+| Khởi động bản vừa build ở chế độ headless, đo đến log menu chính sẵn sàng | 8,141 giây. Tổng hai phép đo là khoảng 1 phút 46 giây trên máy dự án. |
+| `dotnet build` cấu hình Release | Thành công với 0 cảnh báo và 0 lỗi. |
+| Bộ kiểm thử Core | 78/78 PASS. |
+
+Mốc checklist là build và chạy trong tối đa 3 phút. Kết quả trên ghi nhận phép đo tự động trên máy dự án. Khi nghiệm thu, đo lại thời gian và quan sát menu trên máy dùng để chấm.
+
+## Phân công dọc
+
+| Thành viên | Phần phụ trách theo hướng dẫn | Ví dụ tệp và chức năng dùng để đối chiếu |
+| --- | --- | --- |
+| Thành viên 1 | Luật chơi và AI | `Combat.cs`, `Collisions.cs`, `Enemies.cs`. Vũ khí, sát thương, va chạm, đường bay và hành vi tấn công. |
+| Thành viên 2 | Màn chơi và UI | `GameSession.cs`, `Assets/Scripts/Presentation`, `Assets/Scripts/Infrastructure` và `Assets/StreamingAssets/Configs`. Điều phối màn và đợt, menu/HUD, lưu và tải trận, bảng xếp hạng. |
+
+## Nhánh, PR và minh chứng Git
+
+Mỗi thành viên dùng tài khoản của mình, tạo nhánh từ `main` cho phần việc phụ trách, commit theo thay đổi có thể kiểm tra và mở PR vào `main`. Thành viên còn lại review thay đổi và kết quả build/test trước khi merge. Gắn PR với tệp logic và kịch bản kiểm tra liên quan để truy được phần đóng góp.
+
+```powershell
+git log --stat origin/main
+git shortlog -sn --no-merges origin/main
+git blame origin/main -- Assets/Scripts/Core/Combat.cs
+git blame origin/main -- Assets/Scripts/Core/GameSession.cs
+```
+
+`shortlog` đếm commit theo tác giả. Khi xác định tỷ lệ đóng góp, dùng `git blame` trên các tệp logic thuộc hai phần việc và cộng số dòng được quy cho từng người. Loại tài liệu, tài nguyên hình/âm thanh, `.meta` và các tệp sinh tự động khỏi phép đếm. Trang **Pull requests** trên GitHub lưu minh chứng review và merge qua PR.
+
+Tiêu chí 1.4 yêu cầu ít nhất **24 commit thực chất trong tối thiểu 3 tuần**, có Branch/PR/Merge và mỗi người đóng góp **40–60% mã logic**. Tại mốc `b52dfce` của `main`, lịch sử có **4 commit từ 18 đến 26/12/2026** và ghi nhận **1 tác giả**. Lần đưa cập nhật `b52dfce` lên `main` được merge trực tiếp bằng GitHub Desktop. Cần bổ sung minh chứng PR và lịch sử đóng góp thực tế của hai người để xác nhận tiêu chí.

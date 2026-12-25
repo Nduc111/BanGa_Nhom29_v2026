@@ -4,10 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <NuGetAudit>false</NuGetAudit>
-    <ProductCoreRoot Condition="'$(ProductCoreRoot)' == ''">$(MSBuildProjectDirectory)/../../Assets/Scripts/Core</ProductCoreRoot>
   </PropertyGroup>
   <ItemGroup>
     <Using Include="CI.Core.Domain" />
-    <Compile Include="$(ProductCoreRoot)/**/*.cs" LinkBase="ProductCore" />
+    <ProjectReference Include="../../src/BanGa.Core/BanGa.Core.csproj" />
   </ItemGroup>
 </Project>

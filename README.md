@@ -30,7 +30,9 @@ Khi chuyển game sang máy khác, sao chép nguyên thư mục đã giải nén
 
 1. Mở project trong Unity. Nếu Editor thiếu hỗ trợ build Windows, bổ sung **Windows Build Support (Mono)** cho phiên bản đang dùng. [Thành phần cài đặt Unity 6000.6.10f1](https://unity.com/releases/editor/whats-new/6000.6.10f1)
 2. Trên thanh menu Editor, chọn **Bắn Gà → Build Windows x64**.
-3. Khi build xong, mở **`Build/Windows/BanGaVuTru.exe`** để chạy. Để gửi cho người khác, nén cả thư mục `Build/Windows`.
+3. Khi build xong, mở **`Build/Windows/BanGaVuTru.exe`** để chạy. Để gửi cho người khác, nén toàn bộ nội dung `Build/Windows` thành `BanGaVuTru.zip`.
+
+[Quy trình kiểm tra từ bản tải sạch và hồ sơ bàn giao](Docs/GitVaBanGiao.md#kiểm-tra-từ-bản-tải-sạch)
 
 ## 4. Điều khiển và lưu trận
 
@@ -50,20 +52,22 @@ Khi chuyển game sang máy khác, sao chép nguyên thư mục đã giải nén
 Cài **.NET SDK 10** và **PowerShell 7**, rồi mở terminal ở thư mục gốc của repo. [Tải .NET SDK 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) · [Cài PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6)
 
 ```powershell
+dotnet build ./BanGa_Nhom29_v2026.sln -c Release
 pwsh -NoProfile -File ./Tests/Run-CoreRetest.ps1
 ```
 
-Bộ test biên dịch trực tiếp mã C# trong **Core**, đọc cấu hình hiện hành của game và chạy unit test, integration test, regression test cùng các kịch bản mô phỏng. Có thể chạy khi Unity đang đóng. Kết quả nằm trong `TestResults/core-results.csv`, log trong `TestResults/core-console.log`. Thêm `-CaseId UT-17` để chạy riêng ca kiểm tra va chạm của đạn nhanh.
+Solution chứa thư viện C# thuần **BanGa.Core** và chương trình chạy kiểm thử **CoreRunner**. Thư viện biên dịch từ cùng mã Core mà Unity sử dụng. Bộ test đọc cấu hình hiện hành của game và chạy unit test, integration test, regression test cùng các kịch bản mô phỏng khi Unity đang đóng. Kết quả nằm trong `TestResults/core-results.csv`, log trong `TestResults/core-console.log`. Thêm `-CaseId UT-17` để chạy riêng ca kiểm tra va chạm của đạn nhanh.
 
 ## 6. Tìm mã nguồn và tài liệu
 
 | Đường dẫn | Nội dung |
 | --- | --- |
 | [Assets/Scripts/Core](Assets/Scripts/Core) | Vòng lặp game, luật chơi, chiến đấu, AI và va chạm bằng C# thuần. |
+| [src/BanGa.Core](src/BanGa.Core) | Dự án thư viện .NET biên dịch mã nguồn Core để dùng bên ngoài Unity. |
 | [Assets/Scripts/Presentation](Assets/Scripts/Presentation) | Menu, HUD, nhập liệu, hình ảnh và âm thanh. |
 | [Assets/Scripts/Infrastructure](Assets/Scripts/Infrastructure) | Đọc cấu hình, lưu cài đặt, lưu trận và bảng xếp hạng. |
 | [Assets/StreamingAssets/Configs](Assets/StreamingAssets/Configs) | JSON mô tả sáu màn, cân bằng game và quy tắc Endless. |
-| [Assets/Resources](Assets/Resources) | Hình ảnh, hiệu ứng âm thanh OGG và nhạc nền MP3. |
+| [Assets/Resources](Assets/Resources) | Hình ảnh, hiệu ứng âm thanh WAV/OGG và nhạc nền MP3. |
 | [Tests](Tests) | Mã kiểm thử và script chạy bộ test Core. |
 
-[Thiết kế và cài đặt](Docs/AsBuilt.md) · [Sơ đồ UML và luồng xử lý](Docs/UML.md)
+[Thiết kế và cài đặt](Docs/AsBuilt.md) · [Sơ đồ UML và luồng xử lý](Docs/UML.md) · [Slide bàn giao](Docs/Presentation/ProjectBanGaNhom29_final.pptx) · [Git và hồ sơ bàn giao](Docs/GitVaBanGiao.md)

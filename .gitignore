@@ -5,10 +5,16 @@
 /Build/
 /Builds/
 /TestResults/
+/MemoryCaptures/
+/Recordings/
+/.vs/
 [Bb]in/
 [Oo]bj/
 *.csproj
+!/src/BanGa.Core/BanGa.Core.csproj
 !/Tests/CoreRunner/CoreRunner.csproj
 *.sln
+!/BanGa_Nhom29_v2026.sln
 *.slnx
 *.user
+*.suo
