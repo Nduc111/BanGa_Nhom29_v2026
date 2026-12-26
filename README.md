@@ -1,4 +1,4 @@
-# Bắn Gà Vũ Trụ
+# Dự án Game Bắn Gà 
 
 Game bắn gà 2D cho Windows của **Nhóm 29**, phát triển bằng Unity và C#. Game có ba chế độ, hệ thống lưu trận và bảng xếp hạng riêng theo từng chế độ.
 
