@@ -1,0 +1,6 @@
+﻿"test","file","original","mutation","baseline","mutated","processExit","killed"
+"UT-14","Combat.cs","Math.Min(5, _state.combo + 1)","Math.Min(4, _state.combo + 1)","PASS","FAIL","1","True"
+"UT-22","Enemies.cs","!hit.Piercing && hit.Direction.y > 0","hit.Direction.y > 0","PASS","FAIL","1","True"
+"UT-27","Enemies.cs","if (wave % _rules.bossEvery == 0)","if (wave % _rules.bossEvery == 1)","PASS","FAIL","1","True"
+"RG-02","Collisions.cs","!LaserSourceIsActive(shot.sourceEnemyId, enemies)","shot.sourceEnemyId < 0","PASS","FAIL","1","True"
+"RG-03","Shared.cs","(phase != BossState.Staggered || IsFighting(nextPhase))","true","PASS","FAIL","1","True"
