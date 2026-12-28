@@ -12,8 +12,14 @@ Tài liệu đối chiếu mục IV.4 và V của *Hướng dẫn xây dựng ga
 | Thiết kế và sơ đồ | [AsBuilt.md](AsBuilt.md) và [UML.md](UML.md). |
 | Slide | [ProjectBanGaNhom29_final.pptx](Presentation/ProjectBanGaNhom29_final.pptx). |
 | Gói thực thi Windows x64 | `Build/BanGaVuTru.zip` được tạo trên máy làm dự án. Thư mục `Build` thuộc danh sách bỏ qua của Git. Khi bàn giao, gửi nguyên gói ZIP kèm mã nguồn. |
-| Video demo 3–5 phút | Chưa có tệp video bàn giao. |
+| Video demo 3–5 phút | [Xem video demo](Presentation/VideoDemo_final.mp4), 3 phút 05 giây. |
 | Ma trận phân công | Xem mục **Phân công dọc** bên dưới. Dùng lịch sử Git và PR để đối chiếu phần thực hiện của từng người. |
+
+## Mở hồ sơ từ bản tải về
+
+1. Mở slide trong PowerPoint để theo dõi sơ đồ và các luồng của trò chơi. Slide 21 minh họa giao diện trận.
+2. Mở video MP4 cùng thư mục bằng trình phát cục bộ. Nếu trình duyệt chỉ hiển thị thông tin tệp lớn, dùng nút tải của GitHub trên trang tệp.
+3. Để chạy game từ gói bàn giao, giải nén cả thư mục. Giữ tệp thực thi cạnh thư mục dữ liệu và các thư viện đi kèm. Nếu chỉ tải mã nguồn, thực hiện quy trình build bên dưới.
 
 ## Kiểm tra từ bản tải sạch
 
