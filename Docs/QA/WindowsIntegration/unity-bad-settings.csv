@@ -1,0 +1,2 @@
+﻿id,group,verdict,milliseconds,actual
+"UP-13","Player Windows","PASS","5.441","Startup fell back to defaults and displayed a recovery notice."

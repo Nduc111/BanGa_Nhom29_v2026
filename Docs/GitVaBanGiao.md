@@ -80,3 +80,4 @@ Tiêu chí 1.4 yêu cầu ít nhất **24 commit thực chất trong tối thi�
 - [Kiểm thử Core](QA/AutomatedTests/README.md) — 78 kết quả chi tiết và cách chạy lại.
 - [Nhật ký lỗi và hồi quy](QA/Regression/README.md) — sáu lỗi gốc và bằng chứng trước, sau.
 - [Kiểm tra khả năng phát hiện lỗi](QA/MutationTesting/README.md) — năm thay đổi có chủ đích và ca phát hiện.
+- [Kiểm tra tích hợp và giao diện Windows](QA/WindowsIntegration/README.md) — kết quả qua nhiều tiến trình và giới hạn phép đo.
