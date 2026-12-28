@@ -60,3 +60,7 @@ Thông số dưới đây mô tả bản cấu hình mặc định. Hành vi rơ
 - Command ánh xạ input vào `IGameControls`. Observer phát cue tới HUD và âm thanh. Decorator cộng dồn bắn nhanh/xuyên. Strategy tách hướng bay/tấn công. State điều phối boss. Factory Method tạo gà/boss, và `IEnemyPool` cho phép thay nhà cung cấp địch từ nơi dựng trận.
 
 Ma trận này ghi phần triển khai của sản phẩm. Phân công theo tài liệu là mốc đối chiếu, còn minh chứng từng người thực hiện nằm ở phiếu playtest và hồ sơ bảo vệ của nhóm.
+
+## Đặc tả chi tiết
+
+- [Đặc tả 10 use case](Design/UseCases.md) — điều kiện, luồng chính, ngoại lệ và kết quả.
