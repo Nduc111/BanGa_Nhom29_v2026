@@ -42,7 +42,7 @@ Mốc checklist là build và chạy trong tối đa 3 phút. Kết quả trên 
 | Thành viên | Phần phụ trách theo hướng dẫn | Ví dụ tệp và chức năng dùng để đối chiếu |
 | --- | --- | --- |
 | [@DanG08506](https://github.com/DanG08506) | Luật chơi và AI | Tàu và vũ khí (`Combat.cs`), va chạm và sát thương (`Collisions.cs`), hành vi của gà và boss (`Enemies.cs`). |
-| Thành viên 2 | Màn chơi và UI | `GameSession.cs`, `Assets/Scripts/Presentation`, `Assets/Scripts/Infrastructure` và `Assets/StreamingAssets/Configs`. Điều phối màn và đợt, menu/HUD, lưu và tải trận, bảng xếp hạng. |
+| [@Nduc111](https://github.com/Nduc111) | Màn chơi và UI | `GameSession.cs`, `Assets/Scripts/Presentation`, `Assets/Scripts/Infrastructure` và `Assets/StreamingAssets/Configs`. Điều phối màn và đợt, menu/HUD, lưu và tải trận, bảng xếp hạng. |
 
 ### Kiểm thử phần Luật chơi và AI
 
@@ -69,4 +69,8 @@ git blame origin/main -- Assets/Scripts/Core/GameSession.cs
 
 `shortlog` đếm commit theo tác giả. Khi xác định tỷ lệ đóng góp, dùng `git blame` trên các tệp logic thuộc hai phần việc và cộng số dòng được quy cho từng người. Loại tài liệu, tài nguyên hình/âm thanh, `.meta` và các tệp sinh tự động khỏi phép đếm. Trang **Pull requests** trên GitHub lưu minh chứng review và merge qua PR.
 
-Tiêu chí 1.4 yêu cầu ít nhất **24 commit thực chất trong tối thiểu 3 tuần**, có Branch/PR/Merge và mỗi người đóng góp **40–60% mã logic**. Tại mốc `b52dfce` của `main`, lịch sử có **4 commit từ 18 đến 26/12/2026** và ghi nhận **1 tác giả**. Lần đưa cập nhật `b52dfce` lên `main` được merge trực tiếp bằng GitHub Desktop. Cần bổ sung minh chứng PR và lịch sử đóng góp thực tế của hai người để xác nhận tiêu chí.
+Tiêu chí 1.4 yêu cầu ít nhất **24 commit thực chất trong tối thiểu 3 tuần**, có Branch/PR/Merge và mỗi người đóng góp **40–60% mã logic**.
+
+## Hồ sơ đối chiếu
+
+- [Đối chiếu phân công và lịch sử Git](Delivery/TeamContributions.md) — phạm vi công việc, PR và cách đọc số dòng.

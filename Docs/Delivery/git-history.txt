@@ -1,0 +1,11 @@
+b87632e 2026-12-28 Duck111 Add final gameplay demo video
+8ddb6f5 2026-12-28 Duck111 Merge pull request #2 from Nduc111/feature/gameplay-ai
+7149e71 2026-12-28 LAI NGUYEN NGOC DUNG Ghi kết quả kiểm thử Core cho phần Luật chơi và AI
+98d5f90 2026-12-28 LAI NGUYEN NGOC DUNG Ghi nhận DanG08506 phụ trách luật chơi và AI
+d76a0dd 2026-12-26 Duck111 Update final presentation with current gameplay
+b38144e 2026-12-26 Duck111 Change project title to 'Dự án Game Bắn Gà'
+cb956cf 2026-12-26 Duck111 Organize Unity repository for project handover
+b52dfce 2026-12-26 Duck111 Update v2026 game art and audio
+478b042 2026-12-18 Duck111 Document installation, launch and testing in README
+ff283e8 2026-12-18 Duck111 Add automated Core test suite and run instructions
+6214780 2026-12-18 Duck111 Import existing Unity project as Git baseline
