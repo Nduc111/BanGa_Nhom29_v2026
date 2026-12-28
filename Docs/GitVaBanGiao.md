@@ -38,6 +38,18 @@ Mốc checklist là build và chạy trong tối đa 3 phút. Kết quả trên 
 | [@DanG08506](https://github.com/DanG08506) | Luật chơi và AI | Tàu và vũ khí (`Combat.cs`), va chạm và sát thương (`Collisions.cs`), hành vi của gà và boss (`Enemies.cs`). |
 | Thành viên 2 | Màn chơi và UI | `GameSession.cs`, `Assets/Scripts/Presentation`, `Assets/Scripts/Infrastructure` và `Assets/StreamingAssets/Configs`. Điều phối màn và đợt, menu/HUD, lưu và tải trận, bảng xếp hạng. |
 
+### Kiểm thử phần Luật chơi và AI
+
+Phạm vi phụ trách của **@DanG08506** và các ca kiểm thử để đối chiếu khi báo cáo OOP:
+
+| Mảng phụ trách | Mã nguồn | Ca kiểm thử tiêu biểu |
+| --- | --- | --- |
+| Tàu và vũ khí | [Combat.cs](../Assets/Scripts/Core/Combat.cs) | `UT-06` kiểm tra mất mạng và hạ cấp súng, `UT-09` kiểm tra thời gian chờ giữa các phát bắn, `UT-30` kiểm tra kết hợp bắn nhanh và bắn xuyên. |
+| Va chạm và sát thương | [Collisions.cs](../Assets/Scripts/Core/Collisions.cs) | `UT-17` kiểm tra đạn nhanh đi qua mục tiêu giữa hai bước cập nhật, `UT-18` kiểm tra ranh giới va chạm, `UT-31` kiểm tra mục tiêu trải qua nhiều ô chỉ được trả về một lần. |
+| Hành vi của gà và boss | [Enemies.cs](../Assets/Scripts/Core/Enemies.cs) | `UT-23` kiểm tra boss chưa nhận sát thương hoặc choáng khi đang vào sân, `UT-24` kiểm tra ngắm đón đầu, `SIM-22` đến `SIM-24` mô phỏng Boss Rush. |
+
+Chạy lại toàn bộ bộ kiểm thử Core trên bản [`98d5f90`](https://github.com/Nduc111/BanGa_Nhom29_v2026/commit/98d5f90313df2cb3bb4e29dd07907cbeb16779e1) bằng .NET SDK 10 ở cấu hình Release. Kết quả **78/78 ca đạt**, dòng tổng kết `Total 78, failed 0`. [Hướng dẫn chạy lại](../README.md#5-chạy-kiểm-thử-tự-động).
+
 ## Nhánh, PR và minh chứng Git
 
 Mỗi thành viên dùng tài khoản của mình, tạo nhánh từ `main` cho phần việc phụ trách, commit theo thay đổi có thể kiểm tra và mở PR vào `main`. Thành viên còn lại review thay đổi và kết quả build/test trước khi merge. Gắn PR với tệp logic và kịch bản kiểm tra liên quan để truy được phần đóng góp.
