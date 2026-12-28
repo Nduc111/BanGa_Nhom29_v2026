@@ -35,7 +35,7 @@ Mốc checklist là build và chạy trong tối đa 3 phút. Kết quả trên 
 
 | Thành viên | Phần phụ trách theo hướng dẫn | Ví dụ tệp và chức năng dùng để đối chiếu |
 | --- | --- | --- |
-| Thành viên 1 | Luật chơi và AI | `Combat.cs`, `Collisions.cs`, `Enemies.cs`. Vũ khí, sát thương, va chạm, đường bay và hành vi tấn công. |
+| [@DanG08506](https://github.com/DanG08506) | Luật chơi và AI | Tàu và vũ khí (`Combat.cs`), va chạm và sát thương (`Collisions.cs`), hành vi của gà và boss (`Enemies.cs`). |
 | Thành viên 2 | Màn chơi và UI | `GameSession.cs`, `Assets/Scripts/Presentation`, `Assets/Scripts/Infrastructure` và `Assets/StreamingAssets/Configs`. Điều phối màn và đợt, menu/HUD, lưu và tải trận, bảng xếp hạng. |
 
 ## Nhánh, PR và minh chứng Git
