@@ -77,3 +77,4 @@ Tiêu chí 1.4 yêu cầu ít nhất **24 commit thực chất trong tối thi�
 
 - [Báo cáo môn học, 48 trang](Report/Bao_Cao_Ban_Ga_Nhom29.pdf) — trang 2 tự đánh giá, chương 5 kiểm thử, trang 40 đối chiếu chơi chéo. Số liệu Git trong PDF chốt tại b87632e.
 - [Kiểm tra từ bản sao sạch](Delivery/CleanRoom.md) — số đo ngày 29/12 và điều kiện lặp lại.
+- [Kiểm thử Core](QA/AutomatedTests/README.md) — 78 kết quả chi tiết và cách chạy lại.
