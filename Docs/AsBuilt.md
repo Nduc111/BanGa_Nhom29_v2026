@@ -64,3 +64,4 @@ Ma trận này ghi phần triển khai của sản phẩm. Phân công theo tài
 ## Đặc tả chi tiết
 
 - [Đặc tả 10 use case](Design/UseCases.md) — điều kiện, luồng chính, ngoại lệ và kết quả.
+- [Cấu trúc dữ liệu và vòng đời bản lưu](Design/DataSchema.md) — đọc cấu hình, khôi phục và phân hạng.
