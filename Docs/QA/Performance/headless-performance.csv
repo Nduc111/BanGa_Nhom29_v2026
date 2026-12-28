@@ -1,0 +1,5 @@
+﻿case,steps,simulated_s,p50_ms,p95_ms,max_ms,managed_alloc_kb,working_set_mb,gen0_collections,invalid_steps
+1800-step-normal,1800,30.00,0.00800,0.01000,1.88160,127.9,47.3,0,0
+1800-step-elevated,1800,30.00,0.04340,0.05080,4.52330,565.7,46.8,0,0
+1800-step-projectile-cap,1800,30.00,0.08730,0.09990,0.99640,1067.9,47.3,0,0
+30-min-logical-endurance,108000,1800.00,0.00480,0.00940,4.48080,7461.0,50.3,1,0
