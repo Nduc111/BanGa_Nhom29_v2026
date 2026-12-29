@@ -1,5 +1,9 @@
 # Đối chiếu phân công và lịch sử Git
 
+Báo cáo ở trang 50 chốt 25 commit tại [4279572](https://github.com/Nduc111/BanGa_Nhom29_v2026/tree/4279572). Hai commit tiếp theo đến 94ed817 chỉ cập nhật PDF. Đợt đồng bộ sau đó đưa mã của gói nộp lên GitHub. Số commit hiện hành có thể kiểm tra bằng `git rev-list --count origin/main` sau khi fetch. Tỷ lệ phân công trong báo cáo áp dụng cho bảy tệp trước khi tách CombatLoop.
+
+## Lịch sử trước đợt bổ sung hồ sơ
+
 Mốc kiểm tra là [b87632e](https://github.com/Nduc111/BanGa_Nhom29_v2026/tree/b87632e) trước đợt bổ sung hồ sơ. [Lịch sử](git-history.txt) có 11 commit từ 18 đến 28/12/2026, gồm một commit merge.
 
 | Thành viên | Phạm vi theo nhóm | Điểm đối chiếu |

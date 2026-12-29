@@ -7,11 +7,11 @@ Tài liệu đối chiếu mục IV.4 và V của *Hướng dẫn xây dựng ga
 | Hạng mục | Vị trí và trạng thái |
 | --- | --- |
 | Mã nguồn Unity | `Assets`, `Packages` và `ProjectSettings`. Thêm thư mục gốc bằng Unity Hub. |
-| Solution C# | [BanGa_Nhom29_v2026.sln](../BanGa_Nhom29_v2026.sln) chứa thư viện `BanGa.Core` và chương trình kiểm thử `CoreRunner`. |
+| Solution C# | [BanGa_Nhom29_v2026.sln](../BanGa_Nhom29_v2026.sln) chứa thư viện `BanGa.Core` và hai chương trình kiểm thử `CoreRunner`, `ContractRunner`. |
 | Hướng dẫn cài đặt, build và chạy | [README.md](../README.md). |
 | Thiết kế và sơ đồ | [AsBuilt.md](AsBuilt.md) và [UML.md](UML.md). |
 | Slide | [ProjectBanGaNhom29_final.pptx](Presentation/ProjectBanGaNhom29_final.pptx). |
-| Gói thực thi Windows x64 | `Build/BanGaVuTru.zip` được tạo trên máy làm dự án. Thư mục `Build` thuộc danh sách bỏ qua của Git. Khi bàn giao, gửi nguyên gói ZIP kèm mã nguồn. |
+| Gói thực thi Windows x64 | `BanGa_Nhom29_Windows_x64.zip` được tạo trên máy làm dự án. Thư mục `Build` thuộc danh sách bỏ qua của Git. Khi bàn giao, gửi nguyên gói ZIP kèm mã nguồn. |
 | Video demo 3–5 phút | [Xem video demo](Presentation/VideoDemo_final.mp4), 3 phút 05 giây. |
 | Ma trận phân công | Xem mục **Phân công dọc** bên dưới. Dùng lịch sử Git và PR để đối chiếu phần thực hiện của từng người. |
 
@@ -25,8 +25,10 @@ Tài liệu đối chiếu mục IV.4 và V của *Hướng dẫn xây dựng ga
 
 1. Chuẩn bị Unity 6000.6.10f1 đã kích hoạt và hỗ trợ Windows x64 (Mono). Lấy mã nguồn vào một thư mục mới để Unity import từ đầu.
 2. Thực hiện mục 3 trong [README](../README.md). Bắt đầu đo khi mở project để import và build. Sau khi build xong, mở `Build/Windows/BanGaVuTru.exe` và dừng đo khi menu chính sẵn sàng.
-3. Nếu chỉ kiểm tra khả năng chạy từ gói thực thi, giải nén `BanGaVuTru.zip` vào thư mục mới và chạy `BanGaVuTru.exe` ở đó. Ghi riêng thời gian thử gói thực thi.
+3. Nếu chỉ kiểm tra khả năng chạy từ gói thực thi, giải nén `BanGa_Nhom29_Windows_x64.zip` vào thư mục mới và chạy `BanGaVuTru.exe` ở đó. Ghi riêng thời gian thử gói thực thi.
 4. Cài .NET SDK 10 và PowerShell 7 để build solution và chạy kiểm thử theo mục 5 trong README.
+
+Lượt Unity bên dưới là phép đo ban đầu. [Đợt đo tại b87632e](Delivery/CleanRoom.md) được trích trong báo cáo với tổng 81,09 giây. Đợt đồng bộ mã nộp chạy lại các kiểm thử .NET.
 
 | Kiểm tra trên máy dự án | Kết quả |
 | --- | --- |
@@ -73,9 +75,11 @@ Tiêu chí 1.4 yêu cầu ít nhất **24 commit thực chất trong tối thi�
 
 ## Hồ sơ đối chiếu
 
+- [Kiểm thử hợp đồng](QA/ContractTests/README.md) và [thống kê phương thức](QA/CodeAudit/README.md).
+
 - [Đối chiếu phân công và lịch sử Git](Delivery/TeamContributions.md) — phạm vi công việc, PR và cách đọc số dòng.
 
-- [Báo cáo môn học, 48 trang](Report/Bao_Cao_Ban_Ga_Nhom29.pdf) — trang 2 tự đánh giá, chương 5 kiểm thử, trang 40 đối chiếu chơi chéo. Số liệu Git trong PDF chốt tại b87632e.
+- [Báo cáo môn học, 60 trang](Report/Bao_Cao_Ban_Ga_Nhom29.pdf) — trang 2–3 tự đánh giá, chương 5 kiểm thử, trang 52 đối chiếu chơi chéo. Số liệu Git trong PDF chốt tại 4279572.
 - [Kiểm tra từ bản sao sạch](Delivery/CleanRoom.md) — số đo ngày 29/12 và điều kiện lặp lại.
 - [Kiểm thử Core](QA/AutomatedTests/README.md) — 78 kết quả chi tiết và cách chạy lại.
 - [Nhật ký lỗi và hồi quy](QA/Regression/README.md) — sáu lỗi gốc và bằng chứng trước, sau.
