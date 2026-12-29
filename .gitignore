@@ -13,6 +13,7 @@
 *.csproj
 !/src/BanGa.Core/BanGa.Core.csproj
 !/Tests/CoreRunner/CoreRunner.csproj
+!/Tests/ContractRunner/ContractRunner.csproj
 *.sln
 !/BanGa_Nhom29_v2026.sln
 *.slnx

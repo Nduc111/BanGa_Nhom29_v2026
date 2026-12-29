@@ -132,7 +132,7 @@ static class RegressionCases
             var balance = fixtures.Balance();
             var events = new CueRecorder();
             var pool = new EnemyPool(balance, new TestEnemyCreator(), new BossCreator());
-            using var game = new GameSession(state, balance, new CampaignMode(fixtures.Level(1)), events, pool);
+            using var game = TestSessions.Open(state, balance, new CampaignMode(fixtures.Level(1)), events, pool);
             Fixtures.Advance(game, 1);
             Expect.Equal(0, game.Enemies.Count, "Custom target was damaged and returned to the pool");
             Expect.Equal(1, events.Count(GameCue.MetalHit), "Custom target supplied its own hit cue");
@@ -150,7 +150,7 @@ static class RegressionCases
     }
 
     private static GameSession Open(GameSnapshot state, Fixtures fixtures, CueRecorder events) =>
-        new GameSession(state, fixtures.Balance(), new CampaignMode(fixtures.Level(state.levelId)), events);
+        TestSessions.Open(state, fixtures.Balance(), new CampaignMode(fixtures.Level(state.levelId)), events);
 
     private sealed class TestEnemyCreator : EnemyCreator
     {

@@ -348,7 +348,7 @@ static class CoreCases
         {
             var balance = f.Balance();
             var snapshot = GameSession.NewGame(PlayMode.Campaign, 1, balance, 29);
-            using var game = new GameSession(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
+            using var game = TestSessions.Open(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
             var fake = new FixedInput { Frame = new InputFrame(new V2(1, 0), true, false) };
             new InputHandler(fake).Poll(game);
             game.Tick(GameSession.FixedStep);
@@ -360,7 +360,7 @@ static class CoreCases
         {
             var balance = f.Balance();
             var snapshot = GameSession.NewGame(PlayMode.Campaign, 1, balance, 29);
-            using var game = new GameSession(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
+            using var game = TestSessions.Open(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
             game.Tick(.05f);
             Expect.Throws<GameException>(() => game.Capture("active"));
             game.TogglePause();
@@ -384,7 +384,7 @@ static class CoreCases
             snapshot.enemies.Add(Fixtures.Stationary(EnemyKind.Scout, 1, new V2(0, 1)));
             snapshot.projectiles.Add(Shot(ProjectileKind.Ion, new V2(0, 1), damage: 4));
             var bus = new CueRecorder();
-            using var game = new GameSession(snapshot, balance, SingleWave(), bus);
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), bus);
             Fixtures.Advance(game, 1);
             Expect.Equal(SessionState.Won, game.State, "Final outcome");
             Expect.Equal(100L, game.Score, "Score from the projectile kill");
@@ -400,7 +400,7 @@ static class CoreCases
             snapshot.projectiles.Add(Shot(ProjectileKind.Ion, new V2(0, 1), damage: 4));
             snapshot.projectiles.Add(Shot(ProjectileKind.Egg, snapshot.ship.position, damage: 3, hostile: true));
             var bus = new CueRecorder();
-            using var game = new GameSession(snapshot, balance, SingleWave(), bus);
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), bus);
             Fixtures.Advance(game, 1);
             Expect.Equal(0, game.Enemies.Count, "Final enemy destroyed");
             Expect.Equal(0, game.Ship.lives, "Final life lost");
@@ -414,7 +414,7 @@ static class CoreCases
             snapshot.enemies.Add(Fixtures.Stationary(EnemyKind.Mother, 300, new V2(0, 2)));
             snapshot.enemies.Add(Fixtures.Stationary(EnemyKind.Scout, 3, new V2(2, 2), 2));
             var bus = new CueRecorder();
-            using var game = new GameSession(snapshot, balance, SingleWave(), bus);
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), bus);
             game.RequestMissile();
             Fixtures.Advance(game, 1);
             var boss = game.Enemies.Single();
@@ -432,7 +432,7 @@ static class CoreCases
             snapshot.enemies.Add(Fixtures.Stationary(EnemyKind.Scout, 3, new V2(1, 2)));
             snapshot.projectiles.Add(Shot(ProjectileKind.Egg, snapshot.ship.position, damage: 6, hostile: true));
             var bus = new CueRecorder();
-            using var game = new GameSession(snapshot, balance, SingleWave(), bus);
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), bus);
             Fixtures.Advance(game, 1);
             Expect.Equal(94, game.Ship.hp, "HP decreased");
             Expect.Equal(1, game.Combo, "Combo reset");
@@ -445,7 +445,7 @@ static class CoreCases
             var snapshot = FixtureGame();
             snapshot.ship.shield = 1;
             snapshot.enemies.Add(Fixtures.Stationary(EnemyKind.Diver, 3, snapshot.ship.position));
-            using var game = new GameSession(snapshot, balance, SingleWave(), new CueRecorder());
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), new CueRecorder());
             Fixtures.Advance(game, 1);
             Expect.Equal(100, game.Ship.hp, "Shield protects");
             Expect.Equal(0, game.Enemies.Count, "Diver destroyed");
@@ -460,7 +460,7 @@ static class CoreCases
             snapshot.enemies.Add(Fixtures.Stationary(EnemyKind.Scout, 3, new V2(2, 2)));
             snapshot.loot.Add(new LootSnapshot { kind = ItemKind.Drumstick, position = snapshot.ship.position });
             var bus = new CueRecorder();
-            using var game = new GameSession(snapshot, balance, SingleWave(), bus);
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), bus);
             Fixtures.Advance(game, 3);
             Expect.Equal(50L, game.Score, "One score award");
             Expect.Equal(4, game.Combo, "Combo preserved");
@@ -472,7 +472,7 @@ static class CoreCases
             var balance = f.Balance();
             var snapshot = FixtureGame();
             snapshot.waveDelay = 1.25f;
-            using var game = new GameSession(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
+            using var game = TestSessions.Open(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
             Fixtures.Advance(game, 70);
             Expect.Equal(1, game.Wave, "Before 1.25-second gap");
             Fixtures.Advance(game, 8);
@@ -489,7 +489,7 @@ static class CoreCases
             boss.summoned = true;
             snapshot.enemies.Add(boss);
             var bus = new CueRecorder();
-            using var game = new GameSession(snapshot, balance, SingleWave(), bus);
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), bus);
             game.RequestMissile();
             Fixtures.Advance(game, 95);
             Expect.Equal(BossState.Phase2, game.Enemies.Single().phase, "Boss resumes same phase");
@@ -503,7 +503,7 @@ static class CoreCases
             robot.warning = .01f;
             snapshot.enemies.Add(robot);
             var bus = new CueRecorder();
-            using var game = new GameSession(snapshot, balance, SingleWave(), bus);
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), bus);
             ProjectileSnapshot survivor = null;
             for (int i = 0; i < 64; i++)
             {
@@ -533,7 +533,7 @@ static class CoreCases
             egg.radius = .13f;
             snapshot.projectiles.Add(bolt);
             snapshot.projectiles.Add(egg);
-            using var game = new GameSession(snapshot, balance, SingleWave(), new CueRecorder());
+            using var game = TestSessions.Open(snapshot, balance, SingleWave(), new CueRecorder());
             Expect.Equal(ProjectileKind.Neutron, game.Projectiles[0].kind, "Legacy player projectile");
             Expect.Equal(ProjectileKind.Egg, game.Projectiles[1].kind, "Legacy hostile projectile");
             Expect.True(!game.Projectiles[0].hostile && game.Projectiles[1].hostile, "Friendly/enemy flags");
@@ -547,10 +547,10 @@ static class CoreCases
             old.ship.level = 5;
             old.score = 999;
             old.wave = 3;
-            using (var oldGame = new GameSession(old, balance, new CampaignMode(f.Level(1)), new CueRecorder()))
+            using (var oldGame = TestSessions.Open(old, balance, new CampaignMode(f.Level(1)), new CueRecorder()))
                 Fixtures.Advance(oldGame, 1);
             var snapshot = GameSession.NewGame(PlayMode.Campaign, 1, balance, 29);
-            using var game = new GameSession(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
+            using var game = TestSessions.Open(snapshot, balance, new CampaignMode(f.Level(1)), new CueRecorder());
             Expect.Equal(100, game.Ship.hp, "Full HP");
             Expect.Equal(2, game.Ship.missiles, "Fresh ammo");
             Expect.Equal(1, game.Ship.level, "Reset gun level");
@@ -562,7 +562,7 @@ static class CoreCases
             var balance = f.Balance();
             var snapshot = GameSession.NewGame(PlayMode.BossRush, 1, balance, 29);
             var mode = new BossRushMode();
-            using var game = new GameSession(snapshot, balance, mode, new CueRecorder());
+            using var game = TestSessions.Open(snapshot, balance, mode, new CueRecorder());
             Expect.Equal(1, game.Ship.lives, "Boss Rush lives");
             Expect.Equal(EnemyKind.Mother, game.Enemies.Single().kind, "First boss");
             Expect.True(!mode.Complete(1), "Second boss required");
@@ -579,7 +579,7 @@ static class CoreCases
             snapshot.enemies.Add(boss);
             try
             {
-                using var game = new GameSession(snapshot, balance, SingleWave(), new CueRecorder());
+                using var game = TestSessions.Open(snapshot, balance, SingleWave(), new CueRecorder());
                 Fixtures.Advance(game, 3);
                 Expect.True(Enum.IsDefined(typeof(BossState), game.Enemies.Single().phase), "Malformed enum propagated");
             }

@@ -32,7 +32,7 @@ static class SimulatedPlay
         var bus = new GameEventBus();
         var cues = new HashSet<GameCue>();
         bus.Published += item => { if (item.Cue != GameCue.None) cues.Add(item.Cue); };
-        using var game = new GameSession(snapshot, balance, rules, bus);
+        using var game = TestSessions.Open(snapshot, balance, rules, bus);
         var controller = new InputHandler(new Pilot(game, balance, seed));
         int largestWave = 0, mostProjectiles = 0;
         int invalid = 0;
@@ -72,7 +72,7 @@ static class SimulatedPlay
         var snapshot = GameSession.NewGame(PlayMode.Endless, 1, balance, 29);
         snapshot.ship.shield = (steps + 600) * GameSession.FixedStep;
         var rules = new EndlessMode(new EndlessWaveGenerator(balance, fixtures.Endless()));
-        using var game = new GameSession(snapshot, balance, rules, new GameEventBus());
+        using var game = TestSessions.Open(snapshot, balance, rules, new GameEventBus());
         for (int i = 0; i < 60; i++) game.Tick(GameSession.FixedStep);
         var timings = new double[steps];
         long allocation = GC.GetAllocatedBytesForCurrentThread();
