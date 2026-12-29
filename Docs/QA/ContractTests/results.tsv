@@ -1,0 +1,8 @@
+id	verdict	observation
+DI01	PASS	alternate wave and combat implementations receive the same initial wave
+DI02	PASS	input reaches combat once
+DI03	PASS	pause suppresses combat
+DI04	PASS	no stale controls
+DI05	PASS	only damage resets combo
+DI06	PASS	disposed session ignores damage
+DI07	PASS	swap implementation at composition root, original session unaffected

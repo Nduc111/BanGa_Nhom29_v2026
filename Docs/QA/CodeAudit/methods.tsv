@@ -1,0 +1,278 @@
+probe	file:line	method	declared_access	direct_refs	via_contract_refs	exemption	body_tokens	sha256_tokens
+0	Collisions.cs:10	CI.Core.Combat.ContinuousCollision.Sweep(CI.Core.Shared.V2, CI.Core.Shared.V2, CI.Core.Shared.V2, CI.Core.Shared.V2, float, out float)	Public	3	0		128	DE42D1B5B29CCD649A5105772929228D8E46F47AE63A0FE1D326DC9AE893C91E
+1	Collisions.cs:33	CI.Core.Combat.SpatialHashGrid.Cell(float)	Private	4	0		12	B9E7A35F66B4240FFF1EF7CF1E4F55F6E29057C918B52F4DF98661AA0A8366C7
+2	Collisions.cs:34	CI.Core.Combat.SpatialHashGrid.Key(int, int)	Private	2	0		14	A718969AD5749996F3D02E7669848C6D0442F6835C12F85CBBF72E7644CCDD9C
+3	Collisions.cs:36	CI.Core.Combat.SpatialHashGrid.Rebuild(System.Collections.Generic.IReadOnlyList<CI.Core.Shared.ITargetCollider>)	Public	1	0		247	17C887C207850E65638FBBFA5EF90E84A10E4D4D6E4D7E3589B9DB661320A0B5
+4	Collisions.cs:59	CI.Core.Combat.SpatialHashGrid.Query(CI.Core.Shared.V2, CI.Core.Shared.V2, float, System.Collections.Generic.List<CI.Core.Shared.ITargetCollider>)	Public	2	0		157	6D96D3F8173ED2A4555B87F754D648E425F888C670EEE1A9D7DB38F49E6EC734
+5	Collisions.cs:92	CI.Core.Combat.CombatResolver.Tick(float, CI.Core.Shared.V2, CI.Core.Combat.Spaceship, System.Collections.Generic.IReadOnlyList<CI.Core.Shared.ITargetCollider>, System.Collections.Generic.List<CI.Core.Domain.ProjectileSnapshot>, CI.Core.Combat.ProjectileEmitter, CI.Core.Domain.Balance)	Public	1	0		470	DCC08BA9A2EFA3CBC8B7EC8F64AC5BB3C37EEFDE949CFF7F335574182165CDC5
+6	Collisions.cs:141	CI.Core.Combat.CombatResolver.LaserSourceIsActive(int, System.Collections.Generic.IReadOnlyList<CI.Core.Shared.ITargetCollider>)	Private	1	0		48	40EA15964D860FD9C23B75AA608E4032005CE1B0954E8491C44F1A76BB32978B
+7	Collisions.cs:149	CI.Core.Combat.CombatResolver.HitEnemies(CI.Core.Domain.ProjectileSnapshot)	Private	1	0		183	34A83D6324B664AE81727840C372E1842837DAE7E7A22E39D67848721E131A9E
+8	Combat.cs:21	CI.Core.Combat.MoveCommand.Execute(CI.Core.Shared.IGameControls)	Public	1	0	interface	7	BC6607105F51753B5BE889686A5AC197C2ADDF0BCED4C7C79FC22C1EC58087CC
+9	Combat.cs:23	CI.Core.Combat.FireCommand.Execute(CI.Core.Shared.IGameControls)	Public	1	0	interface	6	0FDAD530BCDCA6199EFE2EAD79342E9AE08558712257DF7CC50500969518B40C
+10	Combat.cs:24	CI.Core.Combat.LaunchMissileCommand.Execute(CI.Core.Shared.IGameControls)	Public	1	0	interface	6	1E147374C6000EF53FF13BAF4D8338407117CE3D8E8CAE2AFB61A249FBE1E4E7
+11	Combat.cs:25	CI.Core.Combat.TogglePauseCommand.Execute(CI.Core.Shared.IGameControls)	Public	2	0	interface	6	C53AFE9ABCFE6F4171EFD379D707B955ED677800595B6E007500898ADDFB2F84
+12	Combat.cs:32	CI.Core.Combat.InputHandler.Poll(CI.Core.Shared.IGameControls)	Public	1	0		50	127D01583B8F122801EC041899BC1BC05743DF43AD0FA1BA4FEFDABD6CBF0CF7
+13	Combat.cs:52	CI.Core.Combat.IonBlaster.Fire(CI.Core.Shared.V2, int, CI.Core.Combat.ProjectileEmitter)	Public	0	0	override	82	D75C0AC32719AB714A1FD1D7D06952013CE0DEC2CF75C7060DC6569DB25164A5
+14	Combat.cs:63	CI.Core.Combat.NeutronGun.Fire(CI.Core.Shared.V2, int, CI.Core.Combat.ProjectileEmitter)	Public	0	0	override	88	EA6BE3FD536B68F73D91BD04A3A0903F1951D18B4F29F98A46D3CA93F3EE1E72
+15	Combat.cs:77	CI.Core.Combat.WeaponDecorator.Fire(CI.Core.Shared.V2, int, CI.Core.Combat.ProjectileEmitter)	Public	0	3	interface	11	163E45E911DE7C5CED8995B4050356F82DD791015051BA3CE8B75A77A7FE41EF
+16	Combat.cs:78	CI.Core.Combat.WeaponDecorator.Wrap(CI.Core.Combat.IWeapon)	Public	2	0		4	0C9427F4C426D356A642775E91CA6A10FB8B23EF2CA586174064ED469C7C6C5E
+17	Combat.cs:88	CI.Core.Combat.PiercingDecorator.Fire(CI.Core.Shared.V2, int, CI.Core.Combat.ProjectileEmitter)	Public	0	0	override	31	D1C28319F07AEC93DA389C48788BBE4C6DA0D7F033E5E3484E35AE83260785B6
+18	Combat.cs:102	CI.Core.Combat.ProjectileEmitter.Spawn(CI.Core.Shared.V2, CI.Core.Shared.V2, int, CI.Core.Shared.ProjectileKind, float, int)	Public	3	0		125	124ED8FCCD06FFCDA16133A7E518080107D2E1285E16228D0285048EA330C17E
+19	Combat.cs:120	CI.Core.Combat.ProjectileEmitter.ReleaseAt(int)	Public	2	0		19	0AE82F5FFF56615800A7BE9C8E7780F3395E1A8D5E999C74A1BA65B55EECD52B
+20	Combat.cs:135	CI.Core.Combat.ShipStateMachine.Tick(float)	Public	1	0		112	DB538A5E708F03E75B554014631B666BCC52D631ED584E486F6E4886A7B88EAD
+21	Combat.cs:154	CI.Core.Combat.ShipStateMachine.LoseLife()	Public	1	0		33	353F8EC1009EA28D5615B08A5B0B2FCFA7C4545EDEE699FFB8097B8777DC6E8A
+22	Combat.cs:188	CI.Core.Combat.Spaceship.Tick(float, CI.Core.Shared.V2)	Public	1	0		215	776E7205C221742EC24403D3CFEFA130EA8F3F77CC376A20AA578AF5311D1B53
+23	Combat.cs:205	CI.Core.Combat.Spaceship.Respawn()	Private	1	0		45	C4C2B3ADD4DC5A3F7D5AE0C795B93680C29CA6DD8D9912D2E99660675F165E0B
+24	Combat.cs:213	CI.Core.Combat.Spaceship.TakeDamage(CI.Core.Shared.DamageInfo)	Public	2	2	interface	108	260C88B77941B940039E0AD82145B817F5FD2B4454F03898033AA5E9EBE2404A
+25	Combat.cs:226	CI.Core.Combat.Spaceship.Fire(CI.Core.Combat.ProjectileEmitter)	Public	1	0		120	9F298551779D67020E33EC0528B0AC46C6ED1706D982DF7DD40FEDF95075EEA9
+26	Combat.cs:237	CI.Core.Combat.Spaceship.UseMissile()	Public	1	0		42	723B6505947A74B307820B5CD81E317B89A67F5CBF98D10936772967665A3EAA
+27	Combat.cs:249	CI.Core.Combat.Spaceship.Collect(CI.Core.Shared.ItemKind, CI.Core.Combat.ScoreSystem)	Public	1	0		232	15CCE8793E465712980A8B2B172CC929BDA96DC36154A5E485D66C7012A2EEFE
+28	Combat.cs:295	CI.Core.Combat.ScoreSystem.Tick(float)	Public	1	0		24	2D7C2CE2CB005133AFBD63C08BE8C64C085AB4689137739D01110F83366BC478
+29	Combat.cs:300	CI.Core.Combat.ScoreSystem.EnemyKilled(int, int)	Public	1	0		89	10CAB3C406F38E12AA6700C87DFBFD7144373E40CA590057D98023F1F8984D06
+30	Combat.cs:310	CI.Core.Combat.ScoreSystem.ExtendCombo()	Public	1	0		6	24751A0233E0FF699D9DEC55C9E9CFCFCFDAE67C61782FFFB78FF91401E316E4
+31	Combat.cs:311	CI.Core.Combat.ScoreSystem.ResetCombo()	Public	1	0		18	A14DFFAF25C11849A3F43E23E0D22FACD8040F70AA62A42528AC486E1E5DCF40
+32	Combat.cs:312	CI.Core.Combat.ScoreSystem.AddScore(long)	Public	3	0		27	C4A867F0337770B4600E69201076924369965FB5890FEF56CE0FAE86061E0E4F
+33	Combat.cs:338	CI.Core.Combat.LootTable.EnemyKilled(CI.Core.Domain.GameSnapshot, CI.Core.Shared.V2, bool)	Public	1	0		178	16834D3BBBF047FB527A7E8F388CECC9C78864B9582A4F3FAFA7ABDC0B466C10
+34	CombatLoop.cs:39	CI.Core.Combat.CombatLoop.ResetCombo()	Public	0	1	interface	6	2186BBC9F2A601FBC327C76042DB88CB9E864F8C4974A2380AEB35DF7AC19BAB
+35	CombatLoop.cs:41	CI.Core.Combat.CombatLoop.Step(float, CI.Core.Shared.V2, bool, bool, int)	Public	0	1	interface	86	12F201AC28A0298E14424D76ADA30F499CD6BC6E7507BA0365194C09DE20B4D6
+36	CombatLoop.cs:54	CI.Core.Combat.CombatLoop.EmitShot(CI.Core.Shared.V2, CI.Core.Shared.V2, int, float, CI.Core.Shared.ProjectileKind, int)	Private	1	0		38	62EBFE577986384C9CBE0F726CCF50946CB20C119C5FEE73EAEA18EEDABAF95A
+37	CombatLoop.cs:59	CI.Core.Combat.CombatLoop.TickEnemies(float)	Private	1	0		185	5DFFE7F124FA524EB87AD3463DEA37F24617363580F568AFE1D20FC6735FBBB8
+38	CombatLoop.cs:78	CI.Core.Combat.CombatLoop.LaunchMissile()	Private	1	0		101	6DA451E2B8BB325867EB58026268DADA550AF8DC3F78D0B80C26487818B69BB1
+39	CombatLoop.cs:89	CI.Core.Combat.CombatLoop.TickItems(float)	Private	1	0		118	293FBC58E778B1DF66AE84AD15981C2F39EEF62C03C731999C844F9114DBCAB8
+40	CombatLoop.cs:103	CI.Core.Combat.CombatLoop.ResolveDefeatedEnemies(int)	Private	1	0		150	2F034D567D89470DD9F2D86F0AC55187584E56315D641178754B49DA4E5DCAE2
+41	CombatLoop.cs:120	CI.Core.Combat.CombatLoop.Spawn(CI.Core.Domain.WaveDefinition)	Public	0	1	interface	140	4F0373BC7B6D8C75C8CF306B2CB709DCC6028607E98BD14510F2DBA5A321415E
+42	CombatLoop.cs:137	CI.Core.Combat.CombatLoop.SpawnEnemy(CI.Core.Shared.EnemyKind, CI.Core.Shared.V2)	Private	2	0		128	016DC183144B1C9173DD94F94B1B17B6AE15774A4B39E2369922B0CD200CF1F6
+43	Enemies.cs:14	CI.Core.Enemies.FormationMovement.Move(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, float)	Public	0	2	interface	59	AB01F8012355DE815DF864AAE540EC9A8DE4EEE3BB0220CDFFD97F252992FC0F
+44	Enemies.cs:22	CI.Core.Enemies.SineMovement.Move(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, float)	Public	0	2	interface	59	723423091F9386A9086FC37FFB4E10F8F744C6F42A5DEA1A5A5C3E044B20366A
+45	Enemies.cs:30	CI.Core.Enemies.OrbitMovement.Move(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, float)	Public	0	2	interface	44	FA74B622D9F982AE67926D8E096B3654A031EF84928B0DCA9417EB980C59AA2A
+46	Enemies.cs:37	CI.Core.Enemies.BossGlide.Move(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, float)	Public	0	2	interface	34	E97835C116BF2B1AAFB3C72053D994E9B6EEB1C94B44DD7AA97A622327F962FB
+47	Enemies.cs:47	CI.Core.Enemies.BezierPath.Set(CI.Core.Shared.V2, CI.Core.Shared.V2, CI.Core.Shared.V2, CI.Core.Shared.V2)	Public	1	0		142	57AC66F67DFEE89F8B24CA78271E8BC1480E32BAD50FEB4C5514B1B0A1272A8B
+48	Enemies.cs:59	CI.Core.Enemies.BezierPath.Sample(float)	Public	1	0		123	F24AE8D442105A21DD9057FE2CA01A0B7A623E278EEF58FD2493A6A24284FC5C
+49	Enemies.cs:75	CI.Core.Enemies.BezierDiveMovement.Move(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, float)	Public	0	2	interface	197	4A6395E448EC4DF859F57FF524F5A24118F41E3DE955A9BF9139EA86EF73DF93
+50	Enemies.cs:100	CI.Core.Enemies.InterceptSolver.Aim(CI.Core.Shared.V2, CI.Core.Shared.V2, CI.Core.Shared.V2, float)	Public	1	0		194	F587B1BA420616BD232762D848AF34C9B6E161E2FA6196620618F5F81D0535C3
+51	Enemies.cs:126	CI.Core.Enemies.EggAttack.Attack(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot)	Public	0	2	interface	35	8BA06571713A06640CB0D5B5F0FE4A44BBA18197D92AC68366883EF045F98CFA
+52	Enemies.cs:131	CI.Core.Enemies.AimedAttack.Attack(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot)	Public	0	2	interface	45	3A6859377017CB4E7E18E2B8256A88A09FCA82368D6BE5E0D848B4707F7F253A
+53	Enemies.cs:137	CI.Core.Enemies.MotherAttack.Attack(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot)	Public	0	2	interface	113	B5B909DC394315E289189996F5678E3A4EF524636815DE0545087E2157BB97A0
+54	Enemies.cs:150	CI.Core.Enemies.RobotAttack.Attack(CI.Core.Domain.EnemySnapshot, CI.Core.Domain.EnemyDefinition, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot)	Public	0	2	interface	98	8C096BA170F15E78DCE01AF25BCBDFFDDE913B3C73D62B107176C179868A33AF
+55	Enemies.cs:179	CI.Core.Enemies.Enemy.Reset(CI.Core.Domain.EnemySnapshot)	Public	1	0		20	8542016A806621EDED29C159C0B7CCCE252B86E2A9AF5DF6A9807E7A68DEABE3
+56	Enemies.cs:184	CI.Core.Enemies.Enemy.Tick(float, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot, CI.Core.Shared.RandomState, CI.Core.Shared.IGameEventBus)	Public	1	0		86	B31CBCC9B210F204EAD02C3B2DA15FBE4327040230E8FB647C6AF1C7AAD700BB
+57	Enemies.cs:195	CI.Core.Enemies.Enemy.TakeDamage(CI.Core.Shared.DamageInfo)	Public	3	2	interface	36	CD0EFD9B4F038C08B57E1DC2B0DA08E623B3C9DFD8C994074467545C354114E2
+58	Enemies.cs:202	CI.Core.Enemies.Enemy.TakeMissile(int, float)	Public	2	0		13	AF69ED072F38833B13E0B4CEED6881D5F35D67E5097EF46334D4A9B4F6D28695
+59	Enemies.cs:213	CI.Core.Enemies.ArmoredChicken.TakeDamage(CI.Core.Shared.DamageInfo)	Public	0	3	override	69	3E3C964363DE7F7BB11600F8F414C2B1E681D263AB0A4A391983958A36E984B3
+60	Enemies.cs:230	CI.Core.Enemies.Boss.Stagger(float)	Public	1	0	interface	70	C90DC4A79401BCC1FF47748E719436E4E7292154EEDD6DF6192198FF4705DF17
+61	Enemies.cs:240	CI.Core.Enemies.Boss.Tick(float, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot, CI.Core.Shared.RandomState, CI.Core.Shared.IGameEventBus)	Public	0	1	override	31	040826564233AAA2A370CE1080CDFF8CB76C6558555575269591BDEC46785E88
+62	Enemies.cs:245	CI.Core.Enemies.Boss.Fight(float, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot, CI.Core.Shared.IGameEventBus, float)	Private	1	0		187	9EC887F2A460722186CD61F35DEFE8C9044E12F2EC397A6B1149A3A36D9F012A
+63	Enemies.cs:276	CI.Core.Enemies.Boss.TakeDamage(CI.Core.Shared.DamageInfo)	Public	0	3	override	34	8A1A55D3DD74B95C0DA6DFB72837277D78EDC89C887C5F103161C124AA9D8726
+64	Enemies.cs:282	CI.Core.Enemies.Boss.TakeMissile(int, float)	Public	0	2	override	16	3EB3B832C8DB34750044BB252BC0F2B6A4765C8660FF7E84DF0368747A863D2D
+65	Enemies.cs:287	CI.Core.Enemies.Boss.SweepLaser(float, CI.Core.Enemies.EmitEnemyShot)	Private	1	0		130	BBCBCA2D59C23326B0086C8B5732B32AF98020601921F65A37BA21582B23A84B
+66	Enemies.cs:305	CI.Core.Enemies.Boss.PhaseFromHealth()	Private	2	0		43	1F299CC4E77736E4E8C05BC7018525EC3AFAC6D6CD814540AC01DCBDA2615BE3
+67	Enemies.cs:308	CI.Core.Enemies.Boss.Transition(CI.Core.Shared.BossState, CI.Core.Shared.IGameEventBus)	Private	3	0		73	2F290D7ED398CADCFB77BB5040CF1E0CDA81AADCBAAF1523C59ECF3F94543914
+68	Enemies.cs:321	CI.Core.Enemies.Boss.EnteringState.Tick(CI.Core.Enemies.Boss, float, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot, CI.Core.Shared.IGameEventBus)	Public	0	1	override	69	E6E2F3AA031C756E5F8EE7698FF17A152B8EA29A8C34F59127D1CC0A4D155AC9
+69	Enemies.cs:331	CI.Core.Enemies.Boss.FightingState.Tick(CI.Core.Enemies.Boss, float, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot, CI.Core.Shared.IGameEventBus)	Public	0	1	override	49	4B1C07195374E1BAB8E5753C666E26DB47D85251A7BEAD4DD195643E11692CB1
+70	Enemies.cs:347	CI.Core.Enemies.Boss.StaggeredState.Tick(CI.Core.Enemies.Boss, float, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot, CI.Core.Shared.IGameEventBus)	Public	0	1	override	72	7C273261F64A6DC45047CAC2314EC30E398B3641A3302A6BB76170116399443A
+71	Enemies.cs:358	CI.Core.Enemies.Boss.DyingState.Tick(CI.Core.Enemies.Boss, float, CI.Core.Shared.IPlayerTarget, CI.Core.Enemies.EmitEnemyShot, CI.Core.Shared.IGameEventBus)	Public	0	1	override	12	90CB53608143596BED45DF20943DB40B8B4EBD85AE5667B0123B3BEBB6DCCBD7
+72	Enemies.cs:371	CI.Core.Enemies.ChickenCreator.CreateEnemy(CI.Core.Shared.EnemyKind, CI.Core.Domain.EnemyDefinition)	Public	0	1	override	97	09EFD36A68B4F88D8C002EF934CF17B1146717CD3DB7AA170C2BD5F9F4128613
+73	Enemies.cs:385	CI.Core.Enemies.BossCreator.CreateEnemy(CI.Core.Shared.EnemyKind, CI.Core.Domain.EnemyDefinition)	Public	0	1	override	38	5EBE4270D24EAB73A32512835FA6DC96D5410D3F0AB9175E1815D90E82A31E6E
+74	Enemies.cs:412	CI.Core.Enemies.EnemyPool.CreateDefault(CI.Core.Domain.Balance)	Public	1	0		16	C48A8D29C8DCF2DF44317EDEAF4C58FF8A60FA7EDCB51059597ADA0A63378918
+75	Enemies.cs:413	CI.Core.Enemies.EnemyPool.IsBoss(CI.Core.Shared.EnemyKind)	Public	6	0		12	FD49FDE9A1C517BA44F8DD65B56438BDD7D4A786A4C911A7FE950AFBD85F7C2F
+76	Enemies.cs:414	CI.Core.Enemies.EnemyPool.Create(CI.Core.Shared.EnemyKind)	Private	2	0		23	8BC63ACF7D2D573CB62DEA5ABAE9241F2768B5C8135ADC28CD27D1226BC34BF2
+77	Enemies.cs:415	CI.Core.Enemies.EnemyPool.Rent(CI.Core.Domain.EnemySnapshot)	Public	0	2	interface	50	B70AB272A241E3064A9A972037D607A8B17ACC1899C0962395946BECBD2131FE
+78	Enemies.cs:422	CI.Core.Enemies.EnemyPool.Release(CI.Core.Enemies.Enemy)	Public	0	1	interface	17	2E00F6FB16A2A8196B26B1EC9B3D593280BA68B59934450C7D46A611A039BE5E
+79	Enemies.cs:429	CI.Core.Enemies.EndlessWaveGenerator.Generate(int, CI.Core.Shared.RandomState)	Public	0	1	interface	290	68085146D1FD0E3A8916D8E25F451ED6C87C60B2CD70D806893E1B1C79061D93
+80	GameData.cs:16	CI.Core.Domain.Balance.Weapon(CI.Core.Shared.WeaponKind)	Public	2	0		8	85A121D1F96951DDBB0ACD03DC4A61617876D92998452A5C0473E0D8F9CBC688
+81	GameData.cs:17	CI.Core.Domain.Balance.Enemy(CI.Core.Shared.EnemyKind)	Public	6	0		8	0B4AD17256D78DE3C460B460CF52870ABA1B0C17F9B40C9AEEA14395BB71B81F
+82	GameData.cs:18	CI.Core.Domain.Balance.Item(CI.Core.Shared.ItemKind)	Public	1	0		8	3BF80C06BADF1C6FAFC360F7425ADDCAB3797A8E9D7EC444601C014DA0263214
+83	GameData.cs:74	CI.Core.Domain.ShipSnapshot.Copy()	Internal	1	0		7	C6390A1A8CC823333D63AFCD5E65E8C68D64E9D95F093001A3213D3BEFA9BFFB
+84	GameData.cs:88	CI.Core.Domain.EnemySnapshot.Copy()	Internal	1	0		7	BEC2355D593A2F51FB3BCB122BD93940E0DB4E92DE19D4202ADF74098A1A623E
+85	GameData.cs:100	CI.Core.Domain.ProjectileSnapshot.Copy()	Internal	1	0		28	D2795D09ABC63F7603C445BDF93F04B595D471BF37A663DE907494DB7E140175
+86	GameData.cs:127	CI.Core.Domain.GameSnapshot.CopyForSave(string)	Public	3	0		106	5C5EE120CCAD00E1192267835610F172BA03A1330AD9D8CEA1F9BA08759154C2
+87	GameSession.cs:18	CI.Core.Session.CampaignMode.Difficulty(int)	Public	0	1	interface	4	C7FD9ECA9C82E9262098CB16267329216A61A887BA808CFEDB602544F836ABA1
+88	GameSession.cs:19	CI.Core.Session.CampaignMode.Wave(int, CI.Core.Shared.RandomState)	Public	0	1	interface	9	8D72743C4CFA9A7CBE352B5915A96BF635E5A2AE977324A9740D906E42C941F5
+89	GameSession.cs:20	CI.Core.Session.CampaignMode.Complete(int)	Public	0	1	interface	8	D2183B0355CF9E343639C3AFB85EFFE7A64642070B21DD6BA6F9D81EEECF65AF
+90	GameSession.cs:26	CI.Core.Session.EndlessMode.Difficulty(int)	Public	0	1	interface	17	A5FA320C7B8674CB172A743F2FBD681887F20D207D4F9F6DB002A232AB9D4C0A
+91	GameSession.cs:27	CI.Core.Session.EndlessMode.Wave(int, CI.Core.Shared.RandomState)	Public	0	1	interface	9	41265987E6BEA4786740BF39A2B5BB60A370F9CCC0AC9FEAB396810D9EC0FE30
+92	GameSession.cs:28	CI.Core.Session.EndlessMode.Complete(int)	Public	0	1	interface	2	CFFB802AB5917236F82621C16061600C95D05183BBE91CBCF1B805610F433D43
+93	GameSession.cs:32	CI.Core.Session.BossRushMode.Difficulty(int)	Public	0	1	interface	2	0B68A526F8E65CDDB39F3735B7CAEB244D10A4E78F1C990AC3F99B5BE347819A
+94	GameSession.cs:33	CI.Core.Session.BossRushMode.Wave(int, CI.Core.Shared.RandomState)	Public	0	1	interface	41	38BA0A757FA263D00C641A58394BC671979244BA782683398F8A41E5FDDF3539
+95	GameSession.cs:38	CI.Core.Session.BossRushMode.Complete(int)	Public	0	1	interface	4	FC0C01797A585A607C71C0B06309C2F8A4E2400BE1F6B2336DE0BAAE87345E73
+96	GameSession.cs:95	CI.Core.Session.GameSession.NewGame(CI.Core.Shared.PlayMode, int, CI.Core.Domain.Balance, int)	Public	1	0		101	C0727BF7C504A874F0FDC82A4D732BC2269C4F94412A1D191221F0B9B0F5DC1F
+97	GameSession.cs:109	CI.Core.Session.GameSession.SetDirection(CI.Core.Shared.V2)	Public	0	1	interface	4	8A8FB30F1D39D6256F20647F318028C9392F81CA8C39437229B69939CE18A3E3
+98	GameSession.cs:110	CI.Core.Session.GameSession.RequestFire()	Public	0	1	interface	14	788100B88633EA6FB0298B013504774823692FD16527C66B926C1E3C6BBDB1D2
+99	GameSession.cs:111	CI.Core.Session.GameSession.RequestMissile()	Public	0	1	interface	14	8EEE6E22E5F1B295E1CAF0A9D2659AB48AE7CBDEDB82EED27145521AA0013750
+100	GameSession.cs:112	CI.Core.Session.GameSession.TogglePause()	Public	0	1	interface	34	E75C083C70B37CE04A388791B2D3B52F8FD08CB5599EF744076AC52C0362D8BB
+101	GameSession.cs:119	CI.Core.Session.GameSession.Tick(float)	Public	1	0		73	BCFB05F570FA54B854D2B921E5A8B0F6D86F1CCCEA31C647A7563481DBB5E2F0
+102	GameSession.cs:131	CI.Core.Session.GameSession.Capture(string)	Public	1	0		25	50EB1DBC9D517250D21938B72A4A55CAD989C7B08FAFB8B747DDE110512C8D24
+103	GameSession.cs:137	CI.Core.Session.GameSession.MarkSaved()	Public	1	0		4	BCC9419A0A714660BBF5D47E20EFD33D8A8B2AA8930058A93D3865E9D23F439F
+104	GameSession.cs:139	CI.Core.Session.GameSession.Step(float)	Private	1	0		43	7F8FDCDE166D757E9E82C7116AD788BE7FC7703F088A428C6D1ECA4F560C8BE5
+105	GameSession.cs:147	CI.Core.Session.GameSession.EvaluateOutcome(float)	Private	1	0		103	CC7B25AEB8551039D8A7666D42C567043E4A0FEF865A16D5F75444C9CF0FDB3E
+106	GameSession.cs:166	CI.Core.Session.GameSession.SpawnNextWave()	Private	2	0		63	3DEF10BFF259728766241A58E50A100B267E4F2B8F89A9D18B32EBD3A18F19BE
+107	GameSession.cs:174	CI.Core.Session.GameSession.OnEvent(CI.Core.Shared.GameEvent)	Private	2	0		18	8BE59FCB564C06BB6FB133C6D00973F475B60D03EA3D4299D49B6E2B8887C14D
+108	GameSession.cs:178	CI.Core.Session.GameSession.Dispose()	Public	3	0	interface	6	2BD67BEF9E833727BA3497DFCD769D7D15D4082D603477768D345B14F9ABE884
+109	Shared.cs:16	CI.Core.Shared.BossPhaseRules.IsFighting(CI.Core.Shared.BossState)	Public	3	0		12	A3380F4BEDE2222BD8FE28168B0913EE2CF5F679327EEA3619A301F3B71A588C
+110	Shared.cs:18	CI.Core.Shared.BossPhaseRules.IsValid(CI.Core.Shared.BossState, CI.Core.Shared.BossState)	Public	2	0		37	7598B05BB35F956F3B906A50C4E8C143BD8137DB235E20366CF65397827FF5BF
+111	Shared.cs:44	CI.Core.Shared.V2.Dot(CI.Core.Shared.V2, CI.Core.Shared.V2)	Public	2	0		16	C07A71644E030C56B77E32FB6EF7C7AE59B8C4633AB87D33D34FB39F5D970931
+112	Shared.cs:85	CI.Core.Shared.Health.TakeDamage(int)	Public	2	0		20	69B2BC5C0850C863F75850E9AB67694355982C9F11EA6D8AA926AA109251EC70
+113	Shared.cs:86	CI.Core.Shared.Health.Heal(int)	Public	1	0		20	0E461B6530A63BC95B83E4AC0E643B9226692764BA2FFF4F98C435F007A7842D
+114	Shared.cs:114	CI.Core.Shared.GameEventBus.Publish(CI.Core.Shared.GameEventKind, string, CI.Core.Shared.V2, CI.Core.Shared.GameCue)	Public	2	16	interface	18	47E5CA9413B6899A95AEB92EDDE9B4E55A172195E4EA844E9B3F972158EF8DD3
+115	Shared.cs:116	CI.Core.Shared.GameEventBus.Publish(CI.Core.Shared.GameCue, CI.Core.Shared.V2)	Public	1	9	interface	15	806EE47B6153638EC6C45FF9F0218F7122DEE6B367D6370069E9C8720627685C
+116	Shared.cs:123	CI.Core.Shared.RandomState.Next()	Public	5	0		54	1ECD71C09029E5F6A8A921D89C732E4F98C5823DB48AAA65BED3A68181C280A0
+117	Shared.cs:141	CI.Core.Shared.ObjectPool<T>.Rent()	Public	1	0		17	77F0935D2BE2A00BE17819DCBA38DDBAA2F505CDB2994C6F6982E70BDE60DCEC
+118	Shared.cs:142	CI.Core.Shared.ObjectPool<T>.Return(T)	Public	1	0		7	7C3286983C7F3CB57A46017D33E2526EC1EF779C8CDBB673CC2D426DFC0BD530
+-1	GameFiles.cs:32	CI.Infrastructure.GameConfig.RulesFor(CI.Core.Domain.GameSnapshot, System.Func<CI.Core.Domain.IWaveGenerator>)	Public	1	0		125	FF8F604557EABD9AA0A48A5BB6F4FA048B1D3B389001228AC1826B2BA44191BE
+-1	GameFiles.cs:54	CI.Infrastructure.GameConfig.Read(string)	Public	1	0		681	B922FEDD902E95633230C054EC641D6D9B5E8E5733D0832F3CD47F2AB9A8A4AB
+-1	GameFiles.cs:101	CI.Infrastructure.GameConfig.Positive(float)	Private	5	0		12	7D87360B9432A631C03B2AE7F3B7299E2F355905211C11BD405FBDADFEDC5349
+-1	GameFiles.cs:102	CI.Infrastructure.GameConfig.ReadJson<T>(string, string)	Private	3	0		41	5E0D3CC9AFB022E3E78D34B7DC628356BF675701D5F2E303801E2EE12EEE4B60
+-1	GameFiles.cs:111	CI.Infrastructure.JsonFile.Write(string, string)	Public	3	0		101	9D945AC01840919FDBD930DED923CD8B340DFCABC57B81BB8BC63B33497FB44D
+-1	GameFiles.cs:146	CI.Infrastructure.FileSaveStorage.Write(int, CI.Core.Domain.GameSnapshot)	Public	1	0	interface	11	97234FC8E7E7715EDB3288F70180FCFC078967E18D4F5DD78530AE871BD99195
+-1	GameFiles.cs:148	CI.Infrastructure.FileSaveStorage.Update(int, CI.Core.Domain.GameSnapshot)	Public	1	0	Unity callback	11	260730CE3CB354A9B4721C2FB87433337D0153D26FDE15ABC4A886FE355CBEEE
+-1	GameFiles.cs:150	CI.Infrastructure.FileSaveStorage.Write(int, CI.Core.Domain.GameSnapshot, bool)	Private	2	0		233	D7EDED5A271E8E9E5A97AE8FCB39C9B964F3922DFE943DFED91FC15764681DAF
+-1	GameFiles.cs:179	CI.Infrastructure.FileSaveStorage.ArchiveCompletedMatch(string)	Public	1	0		118	9605CC50E8C56C1DFE13CC3E9C621C988F1F527CBE5A39D4861B5014E9FD9F98
+-1	GameFiles.cs:195	CI.Infrastructure.FileSaveStorage.OpenWriteLock()	Private	2	0		25	0B4DB5B377554C978EBF01C095234BFC84480CDC74BB79C34D37B58FADDE69E2
+-1	GameFiles.cs:198	CI.Infrastructure.FileSaveStorage.ArchiveSlot(int, string)	Private	3	0		58	DB267E1D23A3E390415CF79B2A3763F374A712C8BAEA146434C1502513DD430B
+-1	GameFiles.cs:205	CI.Infrastructure.FileSaveStorage.ReadSlots()	Public	3	0		85	1568165DC90BDEB1BE020919CD3C68E606CBFA388007B55C688125105DEE077B
+-1	GameFiles.cs:218	CI.Infrastructure.FileSaveStorage.Read(int)	Public	1	0	interface	52	7CE0AF79700C65F976F87E695547BD71F2601B08E50756BB73F4750F3D01D200
+-1	GameFiles.cs:226	CI.Infrastructure.FileSaveStorage.ScanSlots()	Private	3	0		80	5ACFECBF17E49679B77ABFE183C63A59883F61FA5D40C7B208061DFE376B825E
+-1	GameFiles.cs:238	CI.Infrastructure.FileSaveStorage.PrimarySlots(System.Collections.Generic.IEnumerable<CI.Infrastructure.FileSaveStorage.SlotInfo>)	Private	3	0		92	423993D0B48C02C332D1C89E51AC954563C9B2956774CFA0128A65685D3C7E90
+-1	GameFiles.cs:246	CI.Infrastructure.FileSaveStorage.ReadFile(int)	Private	1	0		170	B5930D2B5D0724A9C01E700B632A3CE99471B56A41368CFA28CAD6BAB1E5CB20
+-1	GameFiles.cs:267	CI.Infrastructure.FileSaveStorage.LegacyMatchId(CI.Core.Domain.GameSnapshot)	Private	2	0		17	7E594BF6443316171394428DEA5F8F99AC90397176C1A180B95CC1ED61ABC016
+-1	GameFiles.cs:270	CI.Infrastructure.FileSaveStorage.Slot(int)	Private	3	0		38	07AA5C28DE3F92EB92DA63CB1E0D3A1BB9D226933B0AC4C52A0FD8397B890125
+-1	GameFiles.cs:275	CI.Infrastructure.FileSaveStorage.Checksum(string)	Private	3	0		33	7433A1E36A5FC37568FFE8B62DDA26EE5F6666CE17AF2E617797AC94B5A68778
+-1	GameFiles.cs:280	CI.Infrastructure.FileSaveStorage.Finite(float)	Private	3	0		16	0E96E5F81A86F86D6CFD650DE59FE9AF79B6FBD9DD46E6B3103465FBCEAF0673
+-1	GameFiles.cs:281	CI.Infrastructure.FileSaveStorage.Point(CI.Core.Shared.V2)	Private	5	0		14	9AECCE36E401C9967BA245024B7F02DF4718FC04D57E679A84BD83B1C07D3261
+-1	GameFiles.cs:282	CI.Infrastructure.FileSaveStorage.Validate(CI.Core.Domain.GameSnapshot)	Private	2	0		423	DB6044508C1E445451BDBE5476A21EC3EC5DB7EFA0C33E7CCE75CB992DFA7D9C
+-1	GameFiles.cs:315	CI.Infrastructure.PreferencesFile.Load()	Public	1	0		153	0D2A81C28DC6B608AD4280D56A0CEEF4B480D6D43354E1A6634002DE19BA8FEB
+-1	GameFiles.cs:326	CI.Infrastructure.PreferencesFile.Store(CI.Infrastructure.PlayerSettingsData)	Public	1	0		16	BC4351C39F6895F8441C365A59F5187763094539724149EC91C2385842E3D547
+-1	GameFiles.cs:334	CI.Infrastructure.HighScoreTable.Top(CI.Core.Shared.PlayMode)	Public	1	0		20	7E281AA42CF342C59A7D278169F97EC77CDE9792C618306DA4573EF83653FEA6
+-1	GameFiles.cs:335	CI.Infrastructure.HighScoreTable.Add(CI.Core.Domain.ScoreRecord)	Public	1	0		112	32F21603D5A358C7BC1666545147610DD9F3183EC89F1E4CD53580F50E1648B7
+-1	GameFiles.cs:347	CI.Infrastructure.HighScoreTable.Read()	Private	2	0		135	E04BC0BD8E87C4B06843F1913A0D80DDCF97F04EA85934DFE3CA92B0A47C1F43
+-1	GameFiles.cs:356	CI.Infrastructure.HighScoreTable.Ordered(System.Collections.Generic.IEnumerable<CI.Core.Domain.ScoreRecord>, CI.Core.Shared.PlayMode)	Private	2	0		100	0C27286BDD6A16A87DDEB0EC85A9F81D499FFBCB4903856F6E948FB34B96EB79
+-1	ArcadeAudio.cs:59	CI.Presentation.ArcadeAudio.PlayTheme(CI.Presentation.ThemeTrack)	Public	1	0		92	77FA8DC69912F6AFDE7FDB62E20CA6066802066D3DEE3693D151A1D6FB7E097E
+-1	ArcadeAudio.cs:79	CI.Presentation.ArcadeAudio.ResumeMenuMusic()	Private	3	0		45	C1FFE37D353CB2FF3DC7327084F83C6E3F76D4095002FCD365C31AD65AE956DA
+-1	ArcadeAudio.cs:91	CI.Presentation.ArcadeAudio.LoadTheme(CI.Presentation.ThemeTrack)	Private	2	0		82	2CF711374BB08F3325E14C37CC3F45D9FE729F44603DD35A3AC68378124CF3CD
+-1	ArcadeAudio.cs:106	CI.Presentation.ArcadeAudio.Add(CI.Core.Shared.GameCue, string, float, float)	Private	21	0		59	DF842B430221C0097F1A046317DE0F2C97BFA9E8A806C2A85A0C2EEFBAAA8616
+-1	ArcadeAudio.cs:117	CI.Presentation.ArcadeAudio.Apply(CI.Infrastructure.PlayerSettingsData)	Public	5	0		38	A250B8A079CCFE2323300459EF72A84C5257851D2DC8D67B297D17B0C91BD7D5
+-1	ArcadeAudio.cs:122	CI.Presentation.ArcadeAudio.Play(CI.Core.Shared.GameEvent)	Private	2	0		32	3A52D22BF862E193D614DCE106F4BF8BC5CBFB708432EA3DF318BD5CEBBB8C0E
+-1	ArcadeAudio.cs:132	CI.Presentation.ArcadeAudio.Tick(float)	Public	1	0		84	FF0C606EF7810B3A15B6C5A655BC041A421829F8FAF1D6D308DB4CAC889B5B18
+-1	ArcadeAudio.cs:149	CI.Presentation.ArcadeAudio.ClearBattle()	Public	2	0		6	FA0F892E306D76E4B1B977D62F652FBFC10E0722182A658570D29EF2C1EE9EB7
+-1	ArcadeAudio.cs:151	CI.Presentation.ArcadeAudio.Play(CI.Core.Shared.GameCue)	Private	2	0		51	44AEF98B2C5AD450EEE7F8D1CF71F0935E00585EB9C46687841D8F43422BE665
+-1	ArcadeAudio.cs:158	CI.Presentation.ArcadeAudio.Dispose()	Public	1	0	interface	26	E468F61C712FD027F9E0BE56B9E3C7068843930EEDDCA5381CFB038BE2565AF1
+-1	ArcadeCanvas.cs:58	CI.Presentation.ArcadeCanvas.Focus(UnityEngine.UI.Selectable)	Public	11	0		17	3921A033B25AA8AE523EC67830124F13F36CFE66959F04EC535A26AC829255D5
+-1	ArcadeCanvas.cs:62	CI.Presentation.ArcadeCanvas.DrawBackdrop(UnityEngine.RectTransform, float, UnityEngine.Texture2D, float)	Public	5	0		176	6A56BFFDC797521E64B11D8993073CA65B1E82FBAFECEEF7C42B4A446249FF55
+-1	ArcadeCanvas.cs:79	CI.Presentation.ArcadeCanvas.Text(UnityEngine.RectTransform, string, float, float, float, float, int, UnityEngine.Color?, bool, UnityEngine.TextAnchor, bool, bool)	Public	69	0		131	0B048EE389CCD82AA953ECCD427C02BB686C322D79C998EC544FCF711800DB5C
+-1	ArcadeCanvas.cs:97	CI.Presentation.ArcadeCanvas.Button(UnityEngine.RectTransform, string, float, float, float, float, System.Action, bool, bool, UnityEngine.Color?, int, bool, bool)	Public	29	0		294	59300FF9DB1AD7F8C07BCBBDF324F7740098F3CB81DC0E75010EABBE0F5A27AA
+-1	ArcadeCanvas.cs:130	CI.Presentation.ArcadeCanvas.Slider(UnityEngine.RectTransform, float, float, float, float, System.Action<float>)	Public	1	0		212	24A7F7B67DAFAFB2134D55EA8A60781877E40B5A0B20BFA9BE5F3787799388CC
+-1	ArcadeCanvas.cs:148	CI.Presentation.ArcadeCanvas.Box(UnityEngine.RectTransform, string, float, float, float, float, UnityEngine.Color)	Public	22	0		44	EE32B881A12AF9F5A0218B70E5EDB9B6E0F6A4C522CA4A6EB3CCDB49F4D5C8E1
+-1	ArcadeCanvas.cs:155	CI.Presentation.ArcadeCanvas.Card(UnityEngine.RectTransform, string, float, float, float, float, UnityEngine.Color?, UnityEngine.Color?)	Public	4	0		48	4953431A721771F2D4C60EE2CD144DE894DCDABA40170F94F680761AA46D903E
+-1	ArcadeCanvas.cs:162	CI.Presentation.ArcadeCanvas.MenuCard(UnityEngine.RectTransform, string, float, float, float, float, UnityEngine.Color?, UnityEngine.Color?, CI.Presentation.NeonHudShape, bool)	Public	15	0		60	A7C7235E00107E06C30F071931FA5510F18821C967EB0BE5FD44AABB4A638339
+-1	ArcadeCanvas.cs:171	CI.Presentation.ArcadeCanvas.Texture(UnityEngine.RectTransform, string, UnityEngine.Texture, float, float, float, float, UnityEngine.Color)	Public	6	0		58	A772E7D1050AC922E72191F8F211A958FA3DAD9B949DB10FA4F81F5D013642AA
+-1	ArcadeCanvas.cs:180	CI.Presentation.ArcadeCanvas.Rect(string, UnityEngine.Transform, float, float, float, float)	Public	18	0		76	DFA7FABA890D65952A23F9A4E5B13B0C0592185CDEC6992CF3442B20678D8911
+-1	ArcadeCanvas.cs:189	CI.Presentation.ArcadeCanvas.Stretch(string, UnityEngine.Transform)	Private	4	0		51	98C6565C07CDB97316F0424FB6F79F3B1C280F50C27C61F12816FDA4BD421061
+-1	ArcadeCanvas.cs:197	CI.Presentation.ArcadeCanvas.Clear(UnityEngine.RectTransform)	Public	4	0		48	3156A097B89742394A1D4FCD8EAACB7E153DDB817BAE20470E9AAB23763F384D
+-1	ArcadeCanvas.cs:206	CI.Presentation.ArcadeCanvas.ColorOf(string)	Public	8	0		16	F11B6B4F528450198662FAB438F2AFCB909A553F219F03E62A8B04EBEBF672D3
+-1	BattleArt.cs:28	CI.Presentation.BattleArt.Frame.Draw(UnityEngine.UI.RawImage)	Public	4	0		22	DD2793DA24D92C802B069157DD92884475B267243937B13CFB3A9F99C4EE712E
+-1	BattleArt.cs:111	CI.Presentation.BattleArt.Ship(float)	Public	1	0		45	79644D5EE543102ECF71FB44735ECF83FA313AAC44BA34B03C52D4D18360E7DD
+-1	BattleArt.cs:120	CI.Presentation.BattleArt.Enemy(CI.Core.Domain.EnemySnapshot)	Public	1	0		103	926C0E66EF0E7B358A27011D788513DBC4793F6F6B63AA7839AE2CC7EA2A0310
+-1	BattleArt.cs:136	CI.Presentation.BattleArt.MotherPose(CI.Core.Domain.EnemySnapshot)	Private	1	0		74	6A0DC2141BF593474B293A0C55124668718A9A85C9127D55A893AB262ACD5328
+-1	BattleArt.cs:150	CI.Presentation.BattleArt.RobotPose(CI.Core.Domain.EnemySnapshot)	Private	1	0		69	967A56947C859BB48B3DDB6E8C5BE99AA21C77F26F1D08251E8FC9E1E46245BC
+-1	BattleArt.cs:160	CI.Presentation.BattleArt.Projectile(CI.Core.Domain.ProjectileSnapshot)	Public	1	0		117	611886A459647065C64F5080F03466D898A6B7FFFD224B6A69EF738A193E4118
+-1	BattleArt.cs:176	CI.Presentation.BattleArt.Pickup(CI.Core.Shared.ItemKind)	Public	2	0		15	24BAEE0E54B815AF51142C62F3046308BA13E075D00A8B3F0F2FF0D12E1B65AF
+-1	BattleArt.cs:178	CI.Presentation.BattleArt.ChickenSheet(UnityEngine.Texture2D, int, int, float, float)	Private	6	0		108	B255B02F20FE04650C2C12D22A343EF772F37B506D732DDD8D3A167D1CCA3F1C
+-1	BattleArt.cs:192	CI.Presentation.BattleArt.Slice(string, int, int, int, int)	Private	5	0		17	1D0959FE9CFA642004EB5995F2C19B25F14F0BE6C8379454832E2766579CD70B
+-1	BattleArt.cs:194	CI.Presentation.BattleArt.LoadPickup(string)	Private	6	0		7	2FE34EE29C3D4C7ED279A8E01B84114682E30BDFB0195FFF0B6B1AD0D188706C
+-1	BattleArt.cs:196	CI.Presentation.BattleArt.LoadFullFrame(string)	Private	3	0		35	44EB1ACB74971F304CE83F2BA2E7A66FD5EDC12CEB7C46693173863993794F9B
+-1	BattleArt.cs:202	CI.Presentation.BattleArt.Load(string)	Private	12	0		35	62877897C2FA5BF0828A52D34D6C2D7650E869F2EF6EFBE725D7200FA1FAD1D8
+-1	BattleSceneArt.cs:67	CI.Presentation.BattleSceneArt.Show(CI.Core.Session.GameSession, float)	Public	1	0		219	786E550D72AB84AFDF84F7D5D88890DAE10BF72FEB25504E517EED11BA747FD6
+-1	BattleSceneArt.cs:91	CI.Presentation.BattleSceneArt.OnShipDamaged()	Public	1	0		12	0C448FC8E2A5971A049D405E9E99CB36AE6566618837B2E165BB6CB08E8ACA30
+-1	BattleSceneArt.cs:96	CI.Presentation.BattleSceneArt.DrawShip(CI.Core.Domain.ShipSnapshot, float, float)	Private	1	0		246	8FCD3F64951CB0544F79B34CC20C1D683533C071C011B5B110C0978BE16009F7
+-1	BattleSceneArt.cs:125	CI.Presentation.BattleSceneArt.DrawEnemy(int, CI.Core.Domain.EnemySnapshot, float)	Private	1	0		357	A405C961768F75BFCD09019A48974E9A8F28C68A72ED1C01A146197C2FFE1362
+-1	BattleSceneArt.cs:154	CI.Presentation.BattleSceneArt.DrawProjectiles(System.Collections.Generic.IReadOnlyList<CI.Core.Domain.ProjectileSnapshot>)	Private	1	0		163	9DD00DA11CA9CEBCCF6568B3C256F217566EFB51333E5C8A1DF0D4BA58310CFB
+-1	BattleSceneArt.cs:171	CI.Presentation.BattleSceneArt.DrawLoot(System.Collections.Generic.IReadOnlyList<CI.Core.Domain.LootSnapshot>)	Private	1	0		92	4E424CD14071035F6291C369103BBD6C10CAB5D65737085609DE6B9961F1F4BE
+-1	BattleSceneArt.cs:183	CI.Presentation.BattleSceneArt.DrawLaser(CI.Core.Domain.EnemySnapshot)	Private	1	0		77	3512D32B1BAAC1F69505FBCC0EF5D8A774C02903EC1D2D5BD0967076BF497565
+-1	BattleSceneArt.cs:194	CI.Presentation.BattleSceneArt.OnCue(CI.Core.Shared.GameCue, CI.Core.Shared.V2)	Public	1	0		146	1B40D7E8EADBFBE5D6848F498F8B518D5AED7B9DEF6144CC9771D19748DFEABA
+-1	BattleSceneArt.cs:210	CI.Presentation.BattleSceneArt.Effect(CI.Presentation.BattleArt.Frame[], CI.Core.Shared.V2, float, float, CI.Core.Shared.V2, float, float, bool, bool)	Private	5	0		101	F643F117C708B0164BEAD6053D65C043B84AD8186825459C1ABF24AFB8CADE63
+-1	BattleSceneArt.cs:221	CI.Presentation.BattleSceneArt.DrawEffects(float)	Private	1	0		260	BADE9E3FA4AC7EABBA73DC4A0019EA7380C8B8578878FB02B9E7F5EC456149EE
+-1	BattleSceneArt.cs:249	CI.Presentation.BattleSceneArt.MakeImage(UnityEngine.RectTransform, string)	Private	5	0		45	8A9C03BC123FEE760ECF52D9E4CD298729EFE78406AE992A8BB7D13D1E2C2941
+-1	BattleSceneArt.cs:256	CI.Presentation.BattleSceneArt.Slot(System.Collections.Generic.List<UnityEngine.UI.RawImage>, int, UnityEngine.RectTransform, string)	Private	2	0		42	5E5344C7CE0ECD4659148EFC31518486D8AEC9F7308E322C62FB2B483148BF1B
+-1	BattleSceneArt.cs:264	CI.Presentation.BattleSceneArt.HideAfter(System.Collections.Generic.List<UnityEngine.UI.RawImage>, int)	Private	2	0		30	37AE2C95B68B72F5A31C4D022252C974CB1ADAE85B36FCE0C93496A305578820
+-1	BattleSceneArt.cs:269	CI.Presentation.BattleSceneArt.Draw(UnityEngine.UI.RawImage, CI.Presentation.BattleArt.Frame, CI.Core.Shared.V2, float, float)	Private	5	0		73	0EE86D52BACF886A7A76ACAF6CCC05EEF3317942EE23B6E525F594293BCC5394
+-1	BattleSceneArt.cs:278	CI.Presentation.BattleSceneArt.Place(UnityEngine.RectTransform, CI.Core.Shared.V2, float, float)	Private	3	0		43	B45D1836D359CD7986F3F3BE0AD9ADDEFE9CD5BD00748F7D1DA7B41E8B2E013B
+-1	BattleView.cs:73	CI.Presentation.BattleView.Label(UnityEngine.RectTransform, string, int, int)	Private	7	0		55	BD0EB9956DE5A71C6981BE9CFDE106ADA3E96DF00633E71A32AA3B6D623DEC31
+-1	BattleView.cs:78	CI.Presentation.BattleView.Show(CI.Core.Session.GameSession, float)	Public	1	0		647	AC00883FAA9141CC20D8EB60915E7BFAC93FF043081151208A93DCBB9F5F3EE4
+-1	BattleView.cs:125	CI.Presentation.BattleView.TimeText(float)	Public	3	0		41	B5351FB9B8877D3F30EA98C32D1940561ADCC619A743EE6E807F8C920E6AB536
+-1	BattleView.cs:130	CI.Presentation.BattleView.OnEvent(CI.Core.Shared.GameEvent)	Private	2	0		157	61DB7BFB32F40688FB1499646A521BF33B30A68A6D60849CF7C473776865C3A5
+-1	BattleView.cs:146	CI.Presentation.BattleView.Dispose()	Public	3	0	interface	6	2BD67BEF9E833727BA3497DFCD769D7D15D4082D603477768D345B14F9ABE884
+-1	GameBootstrap.cs:45	CI.Presentation.GameBootstrap.EnsureBootstrap()	Private	0	0	startup attribute	26	0A4E8086A29D5061E4F761D2D512F75D24121FE6BCDFF57BFAAEA54148E3F268
+-1	GameBootstrap.cs:52	CI.Presentation.GameBootstrap.Awake()	Private	0	0	Unity callback	98	FD381B8E92880506DBE8C225967B9B10D6F611651303B2365FC3AD0ED38B410C
+-1	GameBootstrap.cs:67	CI.Presentation.GameBootstrap.Update()	Private	0	0	Unity callback	169	776856803709741CAD6F5A5B6B2416A61AF44ACF71AF7A864D7F6F7542D726CC
+-1	GameBootstrap.cs:91	CI.Presentation.GameBootstrap.LateUpdate()	Private	0	0	Unity callback	44	739AEE89A364C6139160208228ACBA7A68B7AFCE1C96A0AEC3CF7AFD325E4CA3
+-1	GameBootstrap.cs:97	CI.Presentation.GameBootstrap.OnApplicationFocus(bool)	Private	0	0	Unity callback	26	C90B59B8DD25FC808D1663DF6C547ADDB53EF528368AB16A8EE76B8B9D328738
+-1	GameBootstrap.cs:101	CI.Presentation.GameBootstrap.OnDestroy()	Private	0	0	Unity callback	29	3C39544BA0685FB4CC9EC10A0FBDA16F886BC6F2450CDF1EB220A8ACF3963202
+-1	GameBootstrap.cs:108	CI.Presentation.GameBootstrap.IsFileProblem(System.Exception)	Private	8	0		16	AC51B0FC3A0C521E4E496C0CE41B2E4A2A12E5ADDFA36D513852A0981FD135DC
+-1	GameBootstrap.cs:110	CI.Presentation.GameBootstrap.ReloadConfig()	Private	4	0		51	74FBBC1EDC9DB08D7000EA12392F1503B2405982FF0A7C35638B5FF88C20AAE7
+-1	GameBootstrap.cs:123	CI.Presentation.GameBootstrap.Show(CI.Presentation.GameBootstrap.ScreenId, bool)	Private	42	0		399	AF7F203C1E1918DB09BA78E2027EE28F5AE73E22F4D5D0FC1EE07488F8AA06A7
+-1	GameBootstrap.cs:163	CI.Presentation.GameBootstrap.Back()	Private	1	0		133	BB1376FC1066DFD12704F78DDC481239B763A8A0D6802BA5A6579E4461579CB0
+-1	GameBootstrap.cs:180	CI.Presentation.GameBootstrap.ReturnHome()	Private	3	0		41	B516BECDB365B54F5D28C7936FF81A8CBC238F9B35ED671454CFDE433CC05274
+-1	GameBootstrap.cs:190	CI.Presentation.GameBootstrap.SelectMode(CI.Core.Shared.PlayMode)	Private	1	0		13	46DF0B07CDA50121DEF90875346ABB5E298C9A6F251DF5FB0FA075F3F70F46E8
+-1	GameBootstrap.cs:195	CI.Presentation.GameBootstrap.BeginSelected()	Private	3	0		7	B6D95FB4EE2FB65862996208D03A8B40D5D4BC1399467329CBCBEE9AEC7CEE02
+-1	GameBootstrap.cs:196	CI.Presentation.GameBootstrap.StartSelectedMatch()	Private	1	0		114	B6ADCF79E42739DBA24590BB28470EA3ED1151892ED91F20BC8B151EE9B4F34B
+-1	GameBootstrap.cs:217	CI.Presentation.GameBootstrap.BuildCombat(CI.Core.Domain.GameSnapshot, CI.Core.Domain.Balance, CI.Core.Shared.IGameEventBus)	Private	1	0		17	542DADD5D80D22817F6C8C1CA29260C67621E21A2AB345D41FD0562FB5E177B6
+-1	GameBootstrap.cs:220	CI.Presentation.GameBootstrap.OpenSession(CI.Core.Domain.GameSnapshot)	Private	2	0		172	59CCE1591C7D28286ADC6247105ACACA34DE629FBD5B41B69FC4500FD38AF5BB
+-1	GameBootstrap.cs:241	CI.Presentation.GameBootstrap.Pause()	Private	4	0		32	005AFB42CB3C39BE20523B7B2BA0FD21129F9E56C3824BD1025DFED4CF1E8B02
+-1	GameBootstrap.cs:247	CI.Presentation.GameBootstrap.Resume()	Private	2	0		32	A7EFC104070F603F083AAFA808E867A376F2118BAF46E10D1740559BE11112E3
+-1	GameBootstrap.cs:253	CI.Presentation.GameBootstrap.ReleaseFinishedSave()	Private	2	0		36	6BC808FD9D641249357853F89CCA54E3F793F0B697DAC0A03733ADE3B96D5FE8
+-1	GameBootstrap.cs:266	CI.Presentation.GameBootstrap.FinishMatch()	Private	1	0		124	E8602CD7189F3584AB2F85CDFD46C5077C8B6C204E06C50C81B6C2D8CC47DD50
+-1	GameBootstrap.cs:287	CI.Presentation.GameBootstrap.OpenLoad(CI.Presentation.GameBootstrap.ScreenId)	Private	2	0		13	2E470D8E82A4D257E1D1A3EB0EDF3C9F580FD3400234AB12D7C0AF402E9CEC52
+-1	GameBootstrap.cs:288	CI.Presentation.GameBootstrap.OpenScores(CI.Presentation.GameBootstrap.ScreenId, CI.Core.Shared.PlayMode)	Private	2	0		17	1C470490F38EC1B3FE1FF6F1C3857169BE6698F55AA0FAF51FD244DB63BE373C
+-1	GameBootstrap.cs:290	CI.Presentation.GameBootstrap.SetNotice(string, UnityEngine.Color)	Private	11	0		10	DBBD13D7D1E1BBDA0B75A731056F6DA97E0C2225A1C23FACCCC8BA6C8F117348
+-1	GameBootstrap.cs:291	CI.Presentation.GameBootstrap.Confirm(string, string, string, CI.Presentation.GameBootstrap.ScreenId, System.Action, string, System.Action)	Private	5	0		37	E57DF0B2EAD042838D9A2D2BE3D220593175AC547457316351A16392F2934CF8
+-1	GameBootstrap.cs:298	CI.Presentation.GameBootstrap.ConfirmQuit()	Private	2	0		15	324EC6FB6B85396C4641618EF08225104AF155DFDBE3B42F0AE27FC86DB151DB
+-1	GameBootstrap.cs:299	CI.Presentation.GameBootstrap.OnQuitRequested()	Private	2	0		56	7A36DD14EB2C4EDB2208F8D68E5C2A09D400D87AD7EA4F8D04B9D1768F4A04D9
+-1	GameBootstrap.cs:309	CI.Presentation.GameBootstrap.QuitGame()	Private	2	0		12	6A4CA16FE32E03EE6AB3528B36FB9557EE75F45CB4D405D5E2C470A0C69C6631
+-1	GameBootstrap.cs:318	CI.Presentation.GameBootstrap.KeyName(UnityEngine.KeyCode)	Private	3	0		65	63FAE44C377D22E01DD35EEE11CD1FD28EF8841A601F5E641AE1049635EF3196
+-1	GameBootstrap.cs:341	CI.Presentation.GameBootstrap.UnityKeyboard.Poll()	Public	0	1	interface	103	6057B7408B0B9193C8BCB85E092FA0022D66148FD3E2DF379087E865DF620890
+-1	GameBootstrap.cs:349	CI.Presentation.GameBootstrap.UnityKeyboard.AlternateDirection(UnityEngine.KeyCode[], int)	Public	2	0		39	4E14E7A12B7AA95DCCF9E4F6F8EEA0956AA6B4B11BF4E1D3D09B29F773EAF4E8
+-1	GameBootstrap.cs:355	CI.Presentation.GameBootstrap.UnityKeyboard.Direction(UnityEngine.KeyCode[], int)	Private	2	0		41	A7A97D5C65A893605F70C73409C3121D54F1603FEDA87E0F4642DA2A3A8AA04E
+-1	GameMenus.cs:16	CI.Presentation.GameBootstrap.HomePanel()	Private	1	0		266	B222BE2F8A96C7B21582C600A0E02B039993D23A6A87BF53291F04B6A4F1A121
+-1	GameMenus.cs:34	CI.Presentation.GameBootstrap.DrawMenuLogo(UnityEngine.RectTransform, float, float, float, int)	Private	1	0		134	9B8FB0E19EAC23BFD73EDFB32AF305D985AB5495A5359AA421012AF8F7B2E9CC
+-1	GameMenus.cs:51	CI.Presentation.GameBootstrap.StandardPage(string, string, System.Action)	Private	6	0		117	AB35197B1EA4E2AF43A73BB72A3A55807AD27756A161AF08EA7450C5218322C2
+-1	GameMenus.cs:59	CI.Presentation.GameBootstrap.ModePanel()	Private	1	0		382	D35FDE0978ABBFAAFC8455ABF1292F58C8E5D2029C075BEEB345677B6E171655
+-1	GameMenus.cs:92	CI.Presentation.GameBootstrap.LoadStatus(UnityEngine.RectTransform, int, int, int)	Private	2	0		131	71DA156F5A77A3C21066E9098AB7B3D50D6ED368CD0DA0C6FD057B17FE7C2178
+-1	GameMenus.cs:103	CI.Presentation.GameBootstrap.LevelPanel()	Private	1	0		460	198892B3008653256697D59535FF856146B480CBC36BBEA8C776FA69BCD58D51
+-1	GameMenus.cs:132	CI.Presentation.GameBootstrap.PausePanel()	Private	1	0		249	D32AC693AD8E5550833DBE186A7B770E9BFFB9536DB6F09D22604A9AA8E0995B
+-1	GameMenus.cs:147	CI.Presentation.GameBootstrap.ConfirmLeave(string, System.Action)	Private	2	0		126	24EA37AECBC08F10FBF5D1CF66F0D545E9C363FDB1FDE543A0556DABC633FBF0
+-1	GameMenus.cs:169	CI.Presentation.GameBootstrap.FindMatchSlot(System.Collections.Generic.IReadOnlyList<CI.Infrastructure.FileSaveStorage.SlotInfo>)	Private	2	0		36	D5B6DA445DBE4597B225433B6B5F2838BF60BFC3489A8A4EF540F9AFD9158DA0
+-1	GameMenus.cs:175	CI.Presentation.GameBootstrap.CloseSave()	Private	2	0		13	7181F98EBE1FEA268AF272B230BFC8794BB9EC6E11345C2C7EADCBDCEA1DF0AE
+-1	GameMenus.cs:181	CI.Presentation.GameBootstrap.SlotPanel(bool)	Private	2	0		544	A163C79DE36E343FB4527FA1E761E01D8BEAD6D7A525B681410F0A8EE3B8C2EB
+-1	GameMenus.cs:230	CI.Presentation.GameBootstrap.DescribeSnapshot(CI.Core.Domain.GameSnapshot)	Private	1	0		118	746C414F3E470CC3AD5622700C332DFDDA5917A71757C91D4F8A5A5B2D106172
+-1	GameMenus.cs:238	CI.Presentation.GameBootstrap.SaveSlot(int, bool)	Private	3	0		190	4F7D057AF5D7936C8E423902C782300ADE13AD1891CD5B76628526CDDF04B2F5
+-1	GameMenus.cs:269	CI.Presentation.GameBootstrap.LoadSlot(int)	Private	2	0		144	C719962C6F2EACB79331CD9BBDB8B1CD1922D0CC69092A62F51EE3340670FFEF
+-1	GameMenus.cs:293	CI.Presentation.GameBootstrap.OpenSettings(CI.Presentation.GameBootstrap.ScreenId)	Private	2	0		59	14B7310F45D93EDC4E6846E7866C3D642CCC1268BDE0D38F0ED242AA56BEEBB0
+-1	GameMenus.cs:303	CI.Presentation.GameBootstrap.SettingsPanel()	Private	1	0		170	688ACC1E30BF31264ECB52E79152780192CE46CD2D359E33A32E076A5977919D
+-1	GameMenus.cs:319	CI.Presentation.GameBootstrap.AudioRow(UnityEngine.RectTransform, string, int, bool)	Private	2	0		222	FD2B7C1D965D6F22D99CB5D05DEB1FD1BCE7531B4033A98BAD993ACBC4268398
+-1	GameMenus.cs:339	CI.Presentation.GameBootstrap.CloseSettings(bool)	Private	3	0		89	11B21F78C7B00BA374FD05A8EC53BA58A31EEE408BF65B15DC5C18CE7333F003
+-1	GameMenus.cs:360	CI.Presentation.GameBootstrap.HelpPanel()	Private	1	0		724	E78D0CF2E4A8D39DC4BF2FA8F6E51AB95343243490DFDE844D86DDFB41C45BFB
+-1	GameMenus.cs:408	CI.Presentation.GameBootstrap.HelpItem(UnityEngine.RectTransform, CI.Core.Shared.ItemKind, string, string, int)	Private	7	0		96	56F0E344FC18855EC0C94CC84DD6B7DFB9E3DECD299E4FA49EE414D56A40F9EC
+-1	GameMenus.cs:416	CI.Presentation.GameBootstrap.HelpAction(UnityEngine.RectTransform, string, string, UnityEngine.KeyCode, int)	Private	3	0		67	06D5A97DFFED804DC588613F0A8443C66A53952E818FEBBE1E82073404D65ECB
+-1	GameMenus.cs:423	CI.Presentation.GameBootstrap.HelpKey(UnityEngine.RectTransform, UnityEngine.KeyCode, int, int, int)	Private	5	0		101	768DDD7CDE8AA725DDD8A4B47403D24858A28DB22FF81230F23C41DC248EB956
+-1	GameMenus.cs:433	CI.Presentation.GameBootstrap.ResultPanel()	Private	1	0		443	10C4589B3E8B04F18C094590CFD7F5D0799DF63B2443687ADB7359DC548E52D7
+-1	GameMenus.cs:456	CI.Presentation.GameBootstrap.ScorePanel()	Private	1	0		670	B58FE3C4C4F413BF86EB50D6288F7267C341A6EB6D5B0BCF2DAD7C66C26EA99F
+-1	GameMenus.cs:498	CI.Presentation.GameBootstrap.ConfirmPanel()	Private	1	0		227	263DC3E16E9E02D7CA20C0BCB2DC82233B00645F56FBFD7469CA2284ECD112C3
+-1	GameStartup.cs:15	CI.Presentation.GameBootstrap.StartUp()	Private	1	0		488	D8831F8412EB9F051C65992DD2A24DEC6A2368E089A9F1ED47CAA8146D36F093
+-1	GameStartup.cs:61	CI.Presentation.GameBootstrap.AnimateStartup(float, System.Action<float>)	Private	4	0		51	59619420441DD9717485C14D2E67AC804BAC16CB02C91923B50B4B221A0DCFD6
+-1	NeonHudGraphic.cs:19	CI.Presentation.NeonHudGraphic.Configure(CI.Presentation.NeonHudShape, UnityEngine.Color, UnityEngine.Color, bool, bool)	Internal	3	0		26	84E1777EBB450670119F998FB63AD8AD8C25EAC4F051784AC1FC5F1A717511CC
+-1	NeonHudGraphic.cs:29	CI.Presentation.NeonHudGraphic.SetButtonState(float, bool, bool)	Internal	1	0		18	00D585E88138B0272888FBB4CA84AD447E1CC86E8A2748813C3124376AC36A02
+-1	NeonHudGraphic.cs:37	CI.Presentation.NeonHudGraphic.SetProgress(float)	Internal	3	0		15	32CC01D006C97EB8B4F047023E3CBE11F896F8F20BF12BAE59BE577E53309B6D
+-1	NeonHudGraphic.cs:43	CI.Presentation.NeonHudGraphic.OnPopulateMesh(UnityEngine.UI.VertexHelper)	Protected	0	0	Unity callback	320	AD4CA4FD6DC50970467E9A1C34AA16EB869E14C13738ECB12F850B2CECC90E44
+-1	NeonHudGraphic.cs:73	CI.Presentation.NeonHudGraphic.SetCorners(float, float)	Private	1	0		335	E29A696F83B0C064CAAD5DC075CB2254C839CA983BECB684B296FC918C1CA408
+-1	NeonHudGraphic.cs:112	CI.Presentation.NeonHudGraphic.DrawLoadingBar(UnityEngine.UI.VertexHelper, float, float, UnityEngine.Color)	Private	1	0		241	7CB8FFB55C61F67DE891B4197E3AD556E0BBCC1E9CEFE287257D3F32DB4CF86A
+-1	NeonHudGraphic.cs:131	CI.Presentation.NeonHudGraphic.DrawButton(UnityEngine.UI.VertexHelper, float, float, UnityEngine.Color)	Private	1	0		227	68EBDCBD0786F9A77606039903F6EF3A48889DEB8E9B56640E07F5761FE4C0FD
+-1	NeonHudGraphic.cs:155	CI.Presentation.NeonHudGraphic.DrawPanel(UnityEngine.UI.VertexHelper, float, float, UnityEngine.Color)	Private	1	0		244	88541A713A1B503F00168B5A1DB3B57720CA50AFAEE1510C68441B276AE53E59
+-1	NeonHudGraphic.cs:180	CI.Presentation.NeonHudGraphic.LightStrip(UnityEngine.UI.VertexHelper, float, float, float, float, UnityEngine.Color)	Private	7	0		45	766A15217D134394F80FE081DAF5D57DAADB553B8A4C8F0F600D1310DCE83C9C
+-1	NeonHudGraphic.cs:186	CI.Presentation.NeonHudGraphic.Block(UnityEngine.UI.VertexHelper, float, float, float, float, UnityEngine.Color)	Private	10	0		49	11C1D95758BABD9170263F09D371840B166EA4522CAD89A3441EE6262BD5D87E
+-1	NeonHudGraphic.cs:192	CI.Presentation.NeonHudGraphic.Stroke(UnityEngine.UI.VertexHelper, UnityEngine.Vector2, UnityEngine.Vector2, float, UnityEngine.Color)	Private	1	0		56	5DE93BBA846CD66A9676D73A80D9D7380BEB69B5710B11899D36A6984CFE671D
+-1	NeonHudGraphic.cs:199	CI.Presentation.NeonHudGraphic.Triangle(UnityEngine.UI.VertexHelper, UnityEngine.Vector2, UnityEngine.Vector2, UnityEngine.Vector2, UnityEngine.Color)	Private	2	0		51	477B09FD794343A35D9AB0AB716EEDF7177D3A05C9037C3DE5F460E478BB07DB
+-1	NeonHudGraphic.cs:208	CI.Presentation.NeonHudGraphic.Quad(UnityEngine.UI.VertexHelper, UnityEngine.Vector2, UnityEngine.Vector2, UnityEngine.Vector2, UnityEngine.Vector2, UnityEngine.Color)	Private	2	0		75	AAEA76957E8BA3F72F33DC66126786ECE76290F40C08FA05D6DA3FF15BE323BF
+-1	NeonHudGraphic.cs:219	CI.Presentation.NeonHudGraphic.Vertex(UnityEngine.UI.VertexHelper, UnityEngine.Vector2, UnityEngine.Color)	Private	11	0		31	CF90C68ECF97BB23B0B72C1B3EC64619408251DB9FC2D53631F7F5CB53EE74A5
+-1	NeonHudGraphic.cs:222	CI.Presentation.NeonHudGraphic.Opacity(UnityEngine.Color, float)	Internal	12	0		22	9EDC94D9D659627E61A8191D64011C3218C7668181ADFC1755A8D66AE5140063
+-1	NeonHudGraphic.cs:231	CI.Presentation.NeonHudButton.Configure(CI.Presentation.NeonHudGraphic, UnityEngine.UI.Text, UnityEngine.Color)	Internal	1	0		31	F13AF46E19B706F900D05DAB9CE1A81CC129283845A05078861E86514A25B684
+-1	NeonHudGraphic.cs:241	CI.Presentation.NeonHudButton.DoStateTransition(UnityEngine.UI.Selectable.SelectionState, bool)	Protected	1	0	override	67	C8660BEDFCFC690FC9DDEDCA676BA02D77B6961BF8324E9E43173D7C712FBB71

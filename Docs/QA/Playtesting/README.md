@@ -1,17 +1,10 @@
-# Phiếu chơi chéo và điều kiện nghiệm thu
+# Kết quả chơi chéo sau sửa lỗi
 
-[Phiếu CSV dùng với Excel](playtest-15.csv) có 15 tình huống. Tại thời điểm lập phiếu, **0/15 lượt được người chơi xác nhận**. Mã PT giữ số của ma trận gốc để đối chiếu với [báo cáo, trang 40](../../Report/Bao_Cao_Ban_Ga_Nhom29.pdf).
+Hai thành viên xác nhận chung **15/15 kịch bản đạt**. [Phiếu chi tiết](playtest-15.csv) ghi kết luận của nhóm theo từng mã PT. Đối chiếu [báo cáo trang 52](../../Report/Bao_Cao_Ban_Ga_Nhom29.pdf).
 
-| Gợi ý người kiểm | Mã | Điều cần quan sát |
-|---|---|---|
-| Đức | PT-06 đến PT-11, PT-17, PT-21 | Sáu màn, cảnh báo laser, thời gian khiên và hồi sinh |
-| Dũng | PT-03, PT-04, PT-13, PT-23, PT-24, PT-26, PT-27 | Chế độ phụ, lưu và tải lại, kết quả, âm thanh |
+| Phân công | Ca | Phạm vi |
+| --- | --- | --- |
+| TV1 | PT-06 đến PT-11, PT-17, PT-21 | Sáu màn, laser, khiên, mất mạng và hồi sinh |
+| TV2 | PT-03, PT-04, PT-13, PT-23, PT-24, PT-26, PT-27 | Chế độ phụ, lưu và tải, chơi lại, xếp hạng và âm thanh |
 
-## Cách điền
-
-1. Mỗi người mở bản sao phiếu và chạy bản Windows bằng hồ sơ thử riêng. Ghi người thực hiện, ngày giờ và mã phiên bản. Để trống kết quả nếu chưa chạy.
-2. Thực hiện đúng bước trong cột thứ ba. Với PT-24, dùng ô 1 đã lưu ở L3. Với PT-27, chỉ thử tệp hỏng trên dữ liệu dùng để kiểm thử. Đối chiếu cả hình ảnh và âm thanh khi có yêu cầu.
-3. Ghi hiện tượng cụ thể như HP trước và sau va chạm, ô lưu, đợt hoặc âm lượng. Đánh dấu Đạt khi quan sát đủ các điều kiện. Ghi Không đạt khi có sai khác, kèm mã lỗi hoặc đường dẫn ảnh. Nếu bị chặn, ghi lý do và để trống cột kết luận.
-4. Khi sửa lỗi, giữ quan sát cũ và ghi phiên bản cùng kết quả thử lại ở cột cuối. Tổng hợp theo mã PT duy nhất, tách ca chưa chạy và bị chặn.
-
-Cột Core chỉ mô tả các phép thử liên quan tại b87632e. Cột Windows trỏ tới [đợt kiểm giao diện trước](../WindowsIntegration/README.md). Cả hai cột đều không thay thế đánh giá trực tiếp của thành viên.
+Kết luận chung và phép đo tự động nằm ở các cột riêng. Các trường người chơi thực tế, thời gian và phiên bản để trống khi thiếu ghi chép cá nhân. Phân công trên không xác định ai phát hiện từng lỗi ban đầu trong [nhật ký hồi quy](../Regression/README.md). Không cộng 15 ca này vào 78 ca CoreRunner.

@@ -1,6 +1,8 @@
 # Kiểm thử Core
 
-[CSV từng ca](core-results.csv) · b87632e · Release · .NET 10. Đối chiếu id, requirement, target, description, verdict và actual. Thời gian elapsed_ms là thời gian đo cho ca, không phải thời lượng ván mô phỏng.
+[Kết quả Release tại 72c0c3f](submission.csv) đạt 78/78. [31 ca UT chạy riêng](unit-isolated.csv) đều đạt và đã nằm trong tổng 78. Xem thêm [7 ca hợp đồng](../ContractTests/README.md) và [đo lượt gọi phương thức](../CodeAudit/README.md).
+
+[CSV đợt trước](core-results.csv) · b87632e · Release · .NET 10. Đối chiếu id, requirement, target, description, verdict và actual. Thời gian elapsed_ms là thời gian đo cho ca, không phải thời lượng ván mô phỏng.
 
 | Nhóm | Mã | Đạt | Điều được kiểm tra |
 |---|---|---:|---|
