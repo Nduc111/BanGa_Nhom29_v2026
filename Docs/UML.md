@@ -1,8 +1,10 @@
 # Sơ đồ triển khai Unity
 
-Ba assembly thực thi gồm `CI.Core`, `CI.Infrastructure` và `CI.Presentation`. `Core` tắt tham chiếu engine. Các namespace Core đi theo chiều `Session → Combat/Enemies → Domain/Shared` và `Domain → Shared`. Combat và Enemies chỉ trao đổi tại các hợp đồng do Shared cung cấp.
+Ba assembly thực thi gồm `CI.Core`, `CI.Infrastructure` và `CI.Presentation`. `Core` tắt tham chiếu engine. Các namespace Core đi theo chiều `Session → Domain/Shared, Combat → Enemies → Domain/Shared` và `Domain → Shared`. GameBootstrap truyền hàm BuildCombat khi tạo phiên. Lõi Session chỉ gọi các hợp đồng Domain/Shared. CombatLoop phối hợp tàu, va chạm và nhóm địch.
 
 ## Sơ đồ lớp tổng
+
+Xem [báo cáo, trang 20–26](Report/Bao_Cao_Ban_Ga_Nhom29.pdf) để tra thuộc tính và phương thức. Sơ đồ này mở rộng thêm các lệnh bắn và lớp IonBlaster.
 
 ```mermaid
 classDiagram
@@ -49,6 +51,17 @@ class ISaveStorage {
 class IGameEventBus {
     <<interface>>
 }
+class ICombatLoop {
+    <<interface>>
+    +Spawn(WaveDefinition)
+    +Step(float,V2,bool,bool,int)
+    +ResetCombo()
+}
+class CombatLoop
+class IWaveGenerator {
+    <<interface>>
+    +Generate(int,RandomState) WaveDefinition
+}
 class GameSession {
     +Tick(float)
     +Capture(string) GameSnapshot
@@ -76,9 +89,16 @@ class EndlessWaveGenerator
 class WeaponDecorator
 class PiercingDecorator
 class RapidFireDecorator
+class WeaponBase {
+    <<abstract>>
+}
 class IonBlaster
 class InputHandler
-class MoveCommand
+class MoveCommand {
+    <<struct>>
+}
+class FireCommand
+class LaunchMissileCommand
 class GameConfig
 class FileSaveStorage
 class GameBootstrap
@@ -92,7 +112,8 @@ MoveCommand ..|> ICommand
 EnemyPool ..|> IEnemyPool
 EndlessMode ..|> IModeRules
 WeaponDecorator ..|> IWeapon
-IonBlaster ..|> IWeapon
+WeaponBase ..|> IWeapon
+IonBlaster --|> WeaponBase
 FileSaveStorage ..|> ISaveStorage
 GameEventBus ..|> IGameEventBus
 Enemy <|-- Chicken
@@ -102,13 +123,17 @@ EnemyCreator <|-- ChickenCreator
 EnemyCreator <|-- BossCreator
 WeaponDecorator <|-- PiercingDecorator
 WeaponDecorator <|-- RapidFireDecorator
-GameSession *-- Spaceship
-GameSession *-- CombatResolver
-GameSession *-- ProjectileEmitter
-GameSession *-- ScoreSystem
-GameSession *-- LootTable
+CombatLoop *-- Spaceship
+CombatLoop *-- CombatResolver
+CombatLoop *-- ProjectileEmitter
+CombatLoop *-- ScoreSystem
+CombatLoop *-- LootTable
 GameSession o-- IModeRules
-GameSession o-- IEnemyPool
+GameSession --> ICombatLoop
+CombatLoop ..|> ICombatLoop
+CombatLoop o-- IEnemyPool
+CombatLoop --> GameSnapshot
+GameBootstrap ..> CombatLoop : BuildCombat
 GameSession --> GameSnapshot
 GameSession --> IGameEventBus
 Spaceship *-- ShipStateMachine
@@ -119,9 +144,15 @@ CombatResolver ..> ITargetCollider
 Boss --> BossStateBase
 EnemyPool o-- Enemy
 EnemyPool --> EnemyCreator
-EndlessMode --> EndlessWaveGenerator
+EndlessMode --> IWaveGenerator
+EndlessWaveGenerator ..|> IWaveGenerator
 InputHandler --> IInputProvider
-InputHandler ..> ICommand
+GameBootstrap --> InputHandler
+InputHandler ..> MoveCommand
+InputHandler --> FireCommand
+InputHandler --> LaunchMissileCommand
+FireCommand ..|> ICommand
+LaunchMissileCommand ..|> ICommand
 ICommand ..> IGameControls
 WeaponDecorator o-- IWeapon
 GameBootstrap *-- BattleView
@@ -150,6 +181,8 @@ stateDiagram-v2
 
 `Spaceship.TakeDamage` kiểm bất tử/khiên trước khi gọi `ShipStateMachine.LoseLife`. Điều kiện thua trong Session dựa trên số mạng ngay trong tick. Trạng thái op của tàu và phán quyết của trận là hai phạm vi khác nhau.
 
+Khi hết mạng, GameSession có thể kết thúc trận ngay trong bước mất mạng, trước khi máy trạng thái tàu chuyển sang Destroyed.
+
 ## TV2 · Trạng thái boss
 
 ```mermaid
@@ -169,7 +202,7 @@ stateDiagram-v2
     Phase2 --> Dying: HP về 0
     Enraged --> Dying: HP về 0
     Staggered --> Dying: HP về 0
-    Dying --> [*]: Session thu hồi
+    Dying --> [*]: CombatLoop thu hồi
 ```
 
 Pha sau choáng được suy từ HP. Nếu vẫn ở pha cũ, HUD và âm thanh không nhận thêm cue chuyển pha. Lưu ở giữa choáng chỉ hợp lệ nếu `nextPhase` chứa một pha chiến đấu. Token laser báo chủ phát bằng ID và hết quyền va chạm khi nguồn dừng.
@@ -180,23 +213,33 @@ Pha sau choáng được suy từ HP. Nếu vẫn ở pha cũ, HUD và âm thanh
 sequenceDiagram
     participant U as GameBootstrap
     participant I as InputHandler
+    participant F as FireCommand
     participant S as GameSession
+    participant L as CombatLoop
     participant P as Spaceship
     participant C as CombatResolver
     participant T as ITargetCollider
     participant E as IGameEventBus
     U->>I: Poll(IGameControls)
-    I->>S: Execute commands
-    U->>S: Tick(deltaTime)
+    I->>F: Execute(controls)
+    F->>S: RequestFire() qua IGameControls
+    U->>S: Tick(Time.unscaledDeltaTime)
     loop Mỗi bước cố định khi Playing
-        S->>P: Tick, Fire hoặc UseMissile
-        S->>S: TickEnemies
-        S->>C: Tick
-        C->>T: TakeDamage
-        C->>E: Publish hit cue
-        S->>S: ResolveDefeatedEnemies, TickItems, EvaluateOutcome
+        S->>L: Step qua ICombatLoop
+        L->>P: Tick, Fire hoặc UseMissile
+        L->>L: TickEnemies
+        L->>C: Tick
+        opt Đạn trúng mục tiêu
+            C->>T: TakeDamage
+            opt Mục tiêu nhận sát thương
+                C->>E: Publish hit cue
+            end
+        end
+        L->>L: ResolveDefeatedEnemies, TickItems
+        L-->>S: Trạng thái mới
+        S->>S: EvaluateOutcome
     end
-    U->>U: LateUpdate dựng HUD, sprite và hiệu ứng
+    Note over U,S: Trong LateUpdate, GameBootstrap gọi BattleView.Show
 ```
 
 ## TV2 · Hoàn thành và sinh đợt
@@ -206,6 +249,7 @@ sequenceDiagram
     participant S as GameSession
     participant M as IModeRules
     participant G as EndlessWaveGenerator
+    participant L as CombatLoop
     participant P as IEnemyPool
     participant E as IGameEventBus
     S->>S: EvaluateOutcome
@@ -218,9 +262,10 @@ sequenceDiagram
         end
         M-->>S: WaveDefinition
         S->>E: Publish NewWave
+        S->>L: Spawn(wave)
         loop Theo từng EnemyGroup
-            S->>P: Rent(snapshot)
-            P-->>S: Enemy từ creator hoặc pool
+            L->>P: Rent(snapshot)
+            P-->>L: Enemy từ creator hoặc pool
         end
     end
 ```
@@ -235,11 +280,18 @@ sequenceDiagram
     participant C as GameConfig
     V->>S: Capture(timestamp) chỉ khi Pause
     S-->>V: GameSnapshot tách dữ liệu cả hai hệ
-    V->>F: Write(slot, snapshot)
+    alt Trận đã có ô
+        V->>F: Update(slot, snapshot)
+    else Ghi vào ô đã chọn
+        V->>F: Write(slot, snapshot)
+    end
     F->>F: Validate, checksum và thay tệp
+    opt Ghi thành công
+        V->>S: MarkSaved()
+    end
     V->>F: Read(slot) khi tải
     F-->>V: Snapshot hợp lệ hoặc lỗi ô lưu
-    V->>C: RulesFor(snapshot)
+    V->>C: RulesFor(snapshot, createGenerator)
     C-->>V: Mode phù hợp và kiểm đợt
-    V->>S: Tạo trận mới từ snapshot
+    V->>S: Tạo phiên với snapshot, mode, events và BuildCombat
 ```

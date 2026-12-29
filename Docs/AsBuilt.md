@@ -2,6 +2,10 @@
 
 Tài liệu mô tả thiết kế và cài đặt theo sản phẩm giai đoạn 2, sử dụng Unity **6000.6.10f1**, C# và Windows x64. Xem cùng [slide bàn giao](Presentation/ProjectBanGaNhom29_final.pptx) và [sơ đồ triển khai](UML.md).
 
+## Từ thao tác tới một bước mô phỏng
+
+[GameBootstrap](../Assets/Scripts/Presentation/GameBootstrap.cs) đọc đầu vào qua InputHandler. Khi người chơi bắn, FireCommand gọi RequestFire trên [GameSession](../Assets/Scripts/Core/GameSession.cs). Mỗi bước 1/60 giây, phiên chuyển lệnh qua [ICombatLoop](../Assets/Scripts/Core/BattleContracts.cs). [CombatLoop](../Assets/Scripts/Core/CombatLoop.cs) cập nhật tàu, địch, va chạm và vật phẩm. Phiên đọc trạng thái sau bước để quyết định kết quả hoặc sinh đợt tiếp theo.
+
 ## Khảo sát và các chế độ
 
 Người chơi điều khiển một phi thuyền trong sân chơi cố định 16×9, tránh trứng/quái, bắn, dùng tên lửa và thu vật phẩm. Một lượt kết thúc khi hết mạng, hoặc khi hoàn thành điều kiện của chế độ. 
@@ -22,8 +26,8 @@ Người chơi điều khiển một phi thuyền trong sân chơi cố định 
 | UC | Nhánh theo thiết kế | Điểm vào UGUI và triển khai |
 |---|---|---|
 | UC01 · Điều khiển và bắn | TV1 | HUD và `UnityKeyboard`, `InputHandler`, `IGameControls`, các command |
-| UC02 · Thu vật phẩm và nâng cấp | TV1 | HUD, `GameSession.TickItems`, `Spaceship.Collect`, `BattleArt.Pickup` |
-| UC03 · Dùng tên lửa | TV1 | Phím E, số tên lửa trên HUD, `LaunchMissileCommand`, `GameSession.LaunchMissile` |
+| UC02 · Thu vật phẩm và nâng cấp | TV1 | HUD, `CombatLoop.TickItems`, `Spaceship.Collect`, `BattleArt.Pickup` |
+| UC03 · Dùng tên lửa | TV1 | Phím E, số tên lửa trên HUD, `LaunchMissileCommand`, `CombatLoop.LaunchMissile` |
 | UC04 · Lưu và tải | TV1 | Pause → Lưu, Menu/Pause → Tải, `GameSession.Capture`, `FileSaveStorage` |
 | UC05 · Cài đặt âm thanh | TV1 | Hai slider và hai nút bật/tắt BGM/SFX, mặc định, lưu hoặc quay lại. Phím mặc định ghi ở Hướng dẫn |
 | UC06 · Chọn chế độ, màn và bắt đầu | TV2 | `ModePanel`, `LevelPanel`, `GameConfig.RulesFor` |
