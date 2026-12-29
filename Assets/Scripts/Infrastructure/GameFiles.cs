@@ -6,7 +6,6 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using CI.Core.Domain;
-using CI.Core.Enemies;
 using CI.Core.Session;
 using CI.Core.Shared;
 using UnityEngine;
@@ -30,7 +29,7 @@ namespace CI.Infrastructure
         private GameConfig(Balance balance, LevelDefinition[] levels, EndlessDefinition endless)
         { Balance = balance; Levels = levels; Endless = endless; }
 
-        public IModeRules RulesFor(GameSnapshot snapshot)
+        public IModeRules RulesFor(GameSnapshot snapshot, Func<IWaveGenerator> createGenerator)
         {
             switch (snapshot.mode)
             {
@@ -42,7 +41,7 @@ namespace CI.Infrastructure
                         throw new SaveCorruptedException("Đợt trong ô lưu không khớp cấu hình màn.");
                     return new CampaignMode(level);
                 case PlayMode.Endless:
-                    return new EndlessMode(new EndlessWaveGenerator(Balance, Endless));
+                    return new EndlessMode(createGenerator());
                 case PlayMode.BossRush:
                     if (snapshot.wave > 2)
                         throw new SaveCorruptedException("Ô lưu Boss Rush có chỉ số Boss không hợp lệ.");

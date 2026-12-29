@@ -214,10 +214,13 @@ namespace CI.Presentation
                 _config.Balance, unchecked((int)DateTime.UtcNow.Ticks));
             OpenSession(snapshot);
         }
+        private static ICombatLoop BuildCombat(GameSnapshot state, Balance balance, IGameEventBus events)
+            => new CombatLoop(state, balance, events, EnemyPool.CreateDefault(balance));
+
         private void OpenSession(GameSnapshot snapshot)
         {
-            IModeRules rules = _config.RulesFor(snapshot);
-            EnemyPool pool = EnemyPool.CreateDefault(_config.Balance);
+            IModeRules rules = _config.RulesFor(snapshot,
+                () => new EndlessWaveGenerator(_config.Balance, _config.Endless));
             _session?.Dispose();
             _battle?.Dispose();
             ArcadeCanvas.Clear(_ui.Screen);
@@ -230,7 +233,7 @@ namespace CI.Presentation
             _finishedSaveArchiveFailed = false;
             _art ??= new BattleArt();
             _battle = new BattleView(_ui, _config.Balance, _events, _art, Pause);
-            _session = new GameSession(snapshot, _config.Balance, rules, _events, pool);
+            _session = new GameSession(snapshot, _config.Balance, rules, _events, BuildCombat);
             if (snapshot.wave > 0 && !string.IsNullOrEmpty(snapshot.savedAt))
                 _events.Publish(GameEventKind.NewWave, "Đã tải trận · Đợt " + snapshot.wave);
             Show(ScreenId.Game);

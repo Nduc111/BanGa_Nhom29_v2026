@@ -421,7 +421,7 @@ namespace CI.Core.Enemies
         }
         public void Release(Enemy enemy) => _available[(int)enemy.State.kind].Push(enemy);
     }
-    public sealed class EndlessWaveGenerator
+    public sealed class EndlessWaveGenerator : IWaveGenerator
     {
         private readonly Balance _balance;
         private readonly EndlessDefinition _rules;
